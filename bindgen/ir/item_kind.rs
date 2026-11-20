@@ -59,6 +59,15 @@ impl ItemKind {
         }
     }
 
+    /// Get a mutable reference to this `ItemKind`'s underlying `Function`, or
+    /// `None` if it is some other kind.
+    pub(crate) fn as_function_mut(&mut self) -> Option<&mut Function> {
+        match *self {
+            ItemKind::Function(ref mut func) => Some(func),
+            _ => None,
+        }
+    }
+
     /// Is this a function?
     pub(crate) fn is_function(&self) -> bool {
         self.as_function().is_some()
