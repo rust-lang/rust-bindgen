@@ -251,6 +251,7 @@
 ## Removed
 ## Fixed
 
+- Raised the `syn` and `prettyplease` floors to 3 and 0.3. The previous ranges let Cargo build bindgen 0.73.2 against prettyplease 0.2.37 and syn 3, and `format_tokens` then fails with E0277: syn 2's `File` does not implement syn 3's `ParseQuote` (#3551).
 - Fixed a panic when generating bindings for Objective-C methods that declare C-style parameters (#3488).
 - Fixed a panic when an Objective-C method returns `Class`. The `Class` type is now generated as `*mut objc::runtime::Class` instead of an interface named after the enclosing declaration (#3484).
 - Fixed a stack overflow when generating bindings for nested alias template instantiations such as `U<U<int>>` (#3478).
