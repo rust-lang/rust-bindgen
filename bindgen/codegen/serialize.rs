@@ -8,7 +8,7 @@ use crate::ir::function::{Function, FunctionKind};
 use crate::ir::item::Item;
 use crate::ir::item::ItemCanonicalName;
 use crate::ir::item_kind::ItemKind;
-use crate::ir::ty::{FloatKind, Type, TypeKind};
+use crate::ir::ty::{ComplexBase, FloatKind, Type, TypeKind};
 
 use super::{CodegenError, WrapAsVariadic};
 
@@ -276,18 +276,51 @@ impl<'a> CSerialize<'a> for Type {
                     FloatKind::Float128 => write!(writer, "__float128")?,
                 }
             }
-            TypeKind::Complex(float_kind) => {
+            TypeKind::Complex(base) => {
                 if self.is_const() {
                     write!(writer, "const ")?;
                 }
-                match float_kind {
-                    FloatKind::Float16 => write!(writer, "_Float16 _Complex")?,
-                    FloatKind::Float => write!(writer, "float _Complex")?,
-                    FloatKind::Double => write!(writer, "double _Complex")?,
-                    FloatKind::LongDouble => {
-                        write!(writer, "long double _Complex")?;
+                match base {
+                    ComplexBase::Float(float_kind) => match float_kind {
+                        FloatKind::Float16 => {
+                            write!(writer, "_Float16 _Complex")?;
+                        }
+                        FloatKind::Float => write!(writer, "float _Complex")?,
+                        FloatKind::Double => write!(writer, "double _Complex")?,
+                        FloatKind::LongDouble => {
+                            write!(writer, "long double _Complex")?;
+                        }
+                        FloatKind::Float128 => write!(writer, "__complex128")?,
+                    },
+                    ComplexBase::Int(int_kind) => {
+                        let name = match int_kind {
+                            IntKind::Bool => "_Bool",
+                            IntKind::SChar => "signed char",
+                            IntKind::UChar => "unsigned char",
+                            IntKind::WChar => "wchar_t",
+                            IntKind::Short => "short",
+                            IntKind::UShort => "unsigned short",
+                            IntKind::Int => "int",
+                            IntKind::UInt => "unsigned int",
+                            IntKind::Long => "long",
+                            IntKind::ULong => "unsigned long",
+                            IntKind::LongLong => "long long",
+                            IntKind::ULongLong => "unsigned long long",
+                            IntKind::Char { .. } => "char",
+                            IntKind::Char16 => "char16_t",
+                            IntKind::I128 => "__int128",
+                            IntKind::U128 => "unsigned __int128",
+                            int_kind => {
+                                return Err(CodegenError::Serialize {
+                                    msg: format!(
+                                        "Cannot serialize integer complex kind {int_kind:?}"
+                                    ),
+                                    loc: get_loc(item),
+                                })
+                            }
+                        };
+                        write!(writer, "{name} _Complex")?;
                     }
-                    FloatKind::Float128 => write!(writer, "__complex128")?,
                 }
             }
             TypeKind::Alias(type_id) => {

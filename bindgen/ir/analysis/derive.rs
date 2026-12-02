@@ -13,7 +13,7 @@ use crate::ir::layout::Layout;
 use crate::ir::template::TemplateParameters;
 use crate::ir::traversal::{EdgeKind, Trace};
 use crate::ir::ty::RUST_DERIVE_IN_ARRAY_LIMIT;
-use crate::ir::ty::{Type, TypeKind};
+use crate::ir::ty::{ComplexBase, Type, TypeKind};
 use crate::{Entry, HashMap, HashSet};
 
 /// Which trait to consider when doing the `CannotDerive` analysis.
@@ -555,7 +555,7 @@ impl DeriveTrait {
             // === Hash ===
             (
                 DeriveTrait::Hash,
-                TypeKind::Float(..) | TypeKind::Complex(..),
+                TypeKind::Float(..) | TypeKind::Complex(ComplexBase::Float(..)),
             ) => {
                 trace!("    float cannot derive Hash");
                 CanDerive::No
