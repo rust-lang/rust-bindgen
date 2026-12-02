@@ -5820,7 +5820,7 @@ pub(crate) mod utils {
         result: &mut Vec<proc_macro2::TokenStream>,
     ) {
         let complex_type = quote! {
-            #[derive(PartialEq, Copy, Clone, Hash, Debug, Default)]
+            #[derive(PartialEq, Eq, PartialOrd, Ord, Copy, Clone, Hash, Debug, Default)]
             #[repr(C)]
             pub struct __BindgenComplex<T> {
                 pub re: T,

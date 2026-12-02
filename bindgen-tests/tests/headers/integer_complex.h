@@ -1,4 +1,4 @@
-// bindgen-flags: -- -std=gnu11
+// bindgen-flags: --with-derive-hash --with-derive-partialeq --with-derive-eq --with-derive-partialord --with-derive-ord -- -std=gnu11
 
 int _Complex add(int _Complex a, int t);
 

@@ -1,5 +1,5 @@
 #![allow(dead_code, non_snake_case, non_camel_case_types, non_upper_case_globals)]
-#[derive(PartialEq, Copy, Clone, Hash, Debug, Default)]
+#[derive(PartialEq, Eq, PartialOrd, Ord, Copy, Clone, Hash, Debug, Default)]
 #[repr(C)]
 pub struct __BindgenComplex<T> {
     pub re: T,
@@ -24,7 +24,7 @@ unsafe extern "C" {
     pub static mut global_long_complex: __BindgenComplex<::std::os::raw::c_long>;
 }
 #[repr(C)]
-#[derive(Debug, Default, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone, Hash, PartialOrd, Ord, PartialEq, Eq)]
 pub struct WithIntComplex {
     pub value: __BindgenComplex<::std::os::raw::c_int>,
     pub uvalue: __BindgenComplex<::std::os::raw::c_uint>,
