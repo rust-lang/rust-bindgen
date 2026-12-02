@@ -600,6 +600,15 @@ pub(crate) enum FloatKind {
     Float128,
 }
 
+/// The element type of a complex number.
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+pub(crate) enum ComplexBase {
+    /// A floating-point element, as in ISO C `_Complex`.
+    Float(FloatKind),
+    /// An integer element. GNU C allows `_Complex` of integer types.
+    Int(IntKind),
+}
+
 /// The different kinds of types that we can parse.
 #[derive(Debug)]
 pub(crate) enum TypeKind {
@@ -624,8 +633,8 @@ pub(crate) enum TypeKind {
     /// A floating point type.
     Float(FloatKind),
 
-    /// A complex floating point type.
-    Complex(FloatKind),
+    /// A complex number type, with a floating-point or integer element.
+    Complex(ComplexBase),
 
     /// A type alias, with a name, that points to another type.
     Alias(TypeId),

@@ -52,7 +52,7 @@ use crate::ir::objc::{ObjCInterface, ObjCMethod};
 use crate::ir::template::{
     AsTemplateParam, TemplateInstantiation, TemplateParameters,
 };
-use crate::ir::ty::{Type, TypeKind};
+use crate::ir::ty::{ComplexBase, Type, TypeKind};
 use crate::ir::var::Var;
 
 use proc_macro2::{Ident, Span};
@@ -4473,15 +4473,27 @@ impl TryToRustTy for Type {
             TypeKind::Float(fk) => {
                 Ok(float_kind_rust_type(ctx, fk, self.layout(ctx)))
             }
-            TypeKind::Complex(fk) => {
-                let float_path =
-                    float_kind_rust_type(ctx, fk, self.layout(ctx));
+            TypeKind::Complex(base) => {
+                let elem = match base {
+                    ComplexBase::Float(fk) => {
+                        float_kind_rust_type(ctx, fk, self.layout(ctx))
+                    }
+                    ComplexBase::Int(ik) => {
+                        // `wchar_t` (and only `wchar_t`) consults the layout.
+                        // The complex value is two elements, so pass the
+                        // element size rather than the whole complex layout.
+                        let elem_layout = self.layout(ctx).map(|layout| {
+                            Layout::new(layout.size / 2, layout.align)
+                        });
+                        int_kind_rust_type(ctx, ik, elem_layout)
+                    }
+                };
 
                 ctx.generated_bindgen_complex();
                 Ok(if ctx.options().enable_cxx_namespaces {
-                    syn::parse_quote! { root::__BindgenComplex<#float_path> }
+                    syn::parse_quote! { root::__BindgenComplex<#elem> }
                 } else {
-                    syn::parse_quote! { __BindgenComplex<#float_path> }
+                    syn::parse_quote! { __BindgenComplex<#elem> }
                 })
             }
             TypeKind::Function(ref signature) => {

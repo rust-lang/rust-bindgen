@@ -18,7 +18,7 @@ use super::item_kind::ItemKind;
 use super::module::{Module, ModuleKind};
 use super::template::{TemplateInstantiation, TemplateParameters};
 use super::traversal::{self, Edge, ItemTraversal};
-use super::ty::{FloatKind, Type, TypeKind};
+use super::ty::{ComplexBase, FloatKind, Type, TypeKind};
 use crate::clang::{self, ABIKind, Cursor};
 use crate::codegen::CodegenError;
 use crate::ir::item::ItemCanonicalName;
@@ -2036,19 +2036,51 @@ If you encounter an error missing from this list, please file an issue or a PR!"
             CXType_LongDouble => TypeKind::Float(FloatKind::LongDouble),
             CXType_Float128 => TypeKind::Float(FloatKind::Float128),
             CXType_Complex => {
-                let float_type =
+                let elem_type =
                     ty.elem_type().expect("Not able to resolve complex type?");
-                let float_kind = match float_type.kind() {
-                    CXType_Float16 | CXType_Half => FloatKind::Float16,
-                    CXType_Float => FloatKind::Float,
-                    CXType_Double => FloatKind::Double,
-                    CXType_LongDouble => FloatKind::LongDouble,
-                    CXType_Float128 => FloatKind::Float128,
-                    _ => panic!(
-                        "Non floating-type complex? {ty:?}, {float_type:?}",
-                    ),
-                };
-                TypeKind::Complex(float_kind)
+                let elem_kind = elem_type.kind();
+                if let Some(float_kind) = match elem_kind {
+                    CXType_Float16 | CXType_Half => Some(FloatKind::Float16),
+                    CXType_Float => Some(FloatKind::Float),
+                    CXType_Double => Some(FloatKind::Double),
+                    CXType_LongDouble => Some(FloatKind::LongDouble),
+                    CXType_Float128 => Some(FloatKind::Float128),
+                    _ => None,
+                } {
+                    TypeKind::Complex(ComplexBase::Float(float_kind))
+                } else if let Some(int_kind) = match elem_kind {
+                    // GNU C allows `_Complex` of any integer type. The layout
+                    // is two elements, the same shape as a floating complex.
+                    CXType_Bool => Some(IntKind::Bool),
+                    CXType_Int => Some(IntKind::Int),
+                    CXType_UInt => Some(IntKind::UInt),
+                    CXType_Char_S => Some(IntKind::Char { is_signed: true }),
+                    CXType_Char_U => Some(IntKind::Char { is_signed: false }),
+                    CXType_SChar => Some(IntKind::SChar),
+                    CXType_UChar => Some(IntKind::UChar),
+                    CXType_Short => Some(IntKind::Short),
+                    CXType_UShort => Some(IntKind::UShort),
+                    CXType_WChar => Some(IntKind::WChar),
+                    CXType_Char16 if self.options().use_distinct_char16_t => {
+                        Some(IntKind::Char16)
+                    }
+                    CXType_Char16 => Some(IntKind::U16),
+                    CXType_Char32 => Some(IntKind::U32),
+                    CXType_Long => Some(IntKind::Long),
+                    CXType_ULong => Some(IntKind::ULong),
+                    CXType_LongLong => Some(IntKind::LongLong),
+                    CXType_ULongLong => Some(IntKind::ULongLong),
+                    CXType_Int128 => Some(IntKind::I128),
+                    CXType_UInt128 => Some(IntKind::U128),
+                    _ => None,
+                } {
+                    TypeKind::Complex(ComplexBase::Int(int_kind))
+                } else {
+                    warn!(
+                        "Unsupported complex element type {elem_type:?}; treating it as opaque"
+                    );
+                    TypeKind::Opaque
+                }
             }
             _ => return None,
         };

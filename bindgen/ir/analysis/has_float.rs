@@ -5,7 +5,7 @@ use crate::ir::comp::Field;
 use crate::ir::comp::FieldMethods;
 use crate::ir::context::{BindgenContext, ItemId};
 use crate::ir::traversal::EdgeKind;
-use crate::ir::ty::TypeKind;
+use crate::ir::ty::{ComplexBase, TypeKind};
 use crate::{HashMap, HashSet};
 
 /// An analysis that finds for each IR item whether it has float or not.
@@ -13,7 +13,8 @@ use crate::{HashMap, HashSet};
 /// We use the monotone constraint function `has_float`,
 /// defined as follows:
 ///
-/// * If T is float or complex float, T trivially has.
+/// * If T is float or complex float, T trivially has. Integer `_Complex`
+///   does not.
 /// * If T is a type alias, a templated alias or an indirection to another type,
 ///   it has float if the type T refers to has.
 /// * If T is a compound type, it has float if any of base memter or field
@@ -129,9 +130,13 @@ impl<'ctx> MonotoneFramework for HasFloat<'ctx> {
                 ConstrainResult::Same
             }
 
-            TypeKind::Float(..) | TypeKind::Complex(..) => {
+            TypeKind::Float(..) | TypeKind::Complex(ComplexBase::Float(..)) => {
                 trace!("    float type has float");
                 self.insert(id)
+            }
+            TypeKind::Complex(ComplexBase::Int(..)) => {
+                trace!("    integer complex does not have float");
+                ConstrainResult::Same
             }
 
             TypeKind::Array(t, _) => {
