@@ -5424,7 +5424,7 @@ pub(crate) mod utils {
         result: &CodegenResult,
         context: &BindgenContext,
     ) -> Result<(), CodegenError> {
-        if result.items_to_serialize.is_empty() {
+        if !context.options().wrap_static_fns {
             return Ok(());
         }
 

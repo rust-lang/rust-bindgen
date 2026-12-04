@@ -857,3 +857,22 @@ fn test_wrap_static_fns() {
         .unwrap();
     }
 }
+
+#[test]
+fn test_wrap_static_fns_without_static_functions() {
+    // The wrapper source file must be written even when the headers contain
+    // no static functions, so build systems always find the declared output.
+    let generated_path = PathBuf::from(env!("OUT_DIR"))
+        .join("wrap_static_fns_without_static_functions");
+    let source_path = generated_path.with_extension("c");
+    let _ = fs::remove_file(&source_path);
+
+    Builder::default()
+        .header_contents("no-static-fns.h", "int not_static(void);")
+        .wrap_static_fns(true)
+        .wrap_static_fns_path(generated_path.display().to_string())
+        .generate()
+        .expect("Failed to generate bindings");
+
+    assert!(source_path.exists(), "wrapper source file was not written");
+}
