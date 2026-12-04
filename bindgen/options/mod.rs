@@ -2209,8 +2209,8 @@ options! {
     /// The path of the file where the wrappers for `static` functions will be emitted.
     wrap_static_fns_path: Option<PathBuf> {
         methods: {
-            /// Set the path for the source code file that would be created if any wrapper
-            /// functions must be generated due to the presence of `static` functions.
+            /// Set the path for the source code file where the wrappers for `static` functions
+            /// are written. The file is created even if there are no `static` functions.
             ///
             /// `bindgen` will automatically add the right extension to the header and source code
             /// files.
