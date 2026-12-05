@@ -8,5 +8,5 @@ systems) on-the-fly.
 
 [**TL;DR?** The full tutorial code is available here.][example]
 
-[tutorial]: http://fitzgeraldnick.com/2016/12/14/using-libbindgen-in-build-rs.html
+[tutorial]: https://fitzgen.com/2016/12/14/using-libbindgen-in-build-rs.html
 [example]: https://github.com/fitzgen/bindgen-tutorial-bzip2-sys
