@@ -337,6 +337,7 @@ impl Type {
             TypeKind::Pointer(..) |
             TypeKind::BlockPointer(..) |
             TypeKind::ObjCId |
+            TypeKind::ObjCClass |
             TypeKind::ObjCSel |
             TypeKind::ObjCInterface(..) => Some(self),
 
@@ -490,6 +491,7 @@ impl TypeKind {
             TypeKind::TypeParam => "TypeParam",
             TypeKind::ObjCInterface(..) => "ObjCInterface",
             TypeKind::ObjCId => "ObjCId",
+            TypeKind::ObjCClass => "ObjCClass",
             TypeKind::ObjCSel => "ObjCSel",
         }
     }
@@ -576,6 +578,7 @@ impl TemplateParameters for TypeKind {
             TypeKind::TypeParam |
             TypeKind::Alias(_) |
             TypeKind::ObjCId |
+            TypeKind::ObjCClass |
             TypeKind::ObjCSel |
             TypeKind::ObjCInterface(_) => vec![],
         }
@@ -680,6 +683,9 @@ pub(crate) enum TypeKind {
 
     /// Objective C 'id' type, points to any object
     ObjCId,
+
+    /// Objective C 'Class' type, points to any class object
+    ObjCClass,
 
     /// Objective C selector type
     ObjCSel,
@@ -1217,9 +1223,22 @@ impl Type {
                         ctx,
                     );
                 }
+                // TODO(emilio): Replace by `CXType_PredefinedSugar` once clang-sys exposes it.
+                // Also, it seems we could move this to the builtin handling (it only deals with
+                // (s)size_t/ptrdiff_t) right now, but we'd need to propagate that more thoroughly.
+                182 => {
+                    return Self::from_clang_ty(
+                        potential_id,
+                        &canonical_ty,
+                        location,
+                        parent_id,
+                        ctx,
+                    );
+                }
                 CXType_ObjCId => TypeKind::ObjCId,
                 CXType_ObjCSel => TypeKind::ObjCSel,
-                CXType_ObjCClass | CXType_ObjCInterface => {
+                CXType_ObjCClass => TypeKind::ObjCClass,
+                CXType_ObjCInterface => {
                     let interface = ObjCInterface::from_ty(&location, ctx)
                         .expect("Not a valid objc interface?");
                     if !is_anonymous {
@@ -1242,9 +1261,7 @@ impl Type {
 
         name = name.filter(|n| !n.is_empty());
 
-        let is_const = ty.is_const() ||
-            (ty.kind() == CXType_ConstantArray &&
-                ty.elem_type().is_some_and(|element| element.is_const()));
+        let is_const = ty.is_const();
 
         let ty = Type::new(name, layout, kind, is_const);
         // TODO: maybe declaration.canonical()?
@@ -1310,6 +1327,7 @@ impl Trace for Type {
             TypeKind::Float(_) |
             TypeKind::Complex(_) |
             TypeKind::ObjCId |
+            TypeKind::ObjCClass |
             TypeKind::ObjCSel => {}
         }
     }

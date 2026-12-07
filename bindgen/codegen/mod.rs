@@ -490,6 +490,7 @@ impl WithImplicitTemplateParams for syn::Type {
             TypeKind::Function(..) |
             TypeKind::Enum(..) |
             TypeKind::ObjCId |
+            TypeKind::ObjCClass |
             TypeKind::ObjCSel |
             TypeKind::TemplateInstantiation(..) => None,
             _ => {
@@ -1267,7 +1268,7 @@ impl CodeGenerator for Type {
                 result.push(tokens);
             }
             TypeKind::Enum(ref ei) => ei.codegen(ctx, result, item),
-            TypeKind::ObjCId | TypeKind::ObjCSel => {
+            TypeKind::ObjCId | TypeKind::ObjCClass | TypeKind::ObjCSel => {
                 result.saw_objc();
             }
             TypeKind::ObjCInterface(ref interface) => {
@@ -2478,7 +2479,9 @@ impl CodeGenerator for CompInfo {
                 if struct_layout.requires_explicit_align(layout) {
                     explicit_align = Some(layout.align);
                 }
-                if !struct_layout.is_rust_union() {
+                if struct_layout.is_rust_union() {
+                    fields.extend(struct_layout.pad_union(layout));
+                } else {
                     let ty = helpers::blob(ctx, layout, false);
                     fields.push(quote! {
                         pub bindgen_union_field: #ty,
@@ -4589,6 +4592,9 @@ impl TryToRustTy for Type {
             }
             TypeKind::ObjCSel => Ok(syn::parse_quote! { objc::runtime::Sel }),
             TypeKind::ObjCId => Ok(syn::parse_quote! { id }),
+            TypeKind::ObjCClass => {
+                Ok(syn::parse_quote! { *mut objc::runtime::Class })
+            }
             TypeKind::ObjCInterface(ref interface) => {
                 let name = ctx.rust_ident(interface.name());
                 Ok(syn::parse_quote! { #name })
@@ -5114,7 +5120,9 @@ fn objc_method_codegen(
         }
     };
 
-    let methods_and_args = method.format_method_call(&fn_args);
+    let Some(methods_and_args) = method.format_method_call(&fn_args) else {
+        return;
+    };
 
     let body = {
         let body = if method.is_class_method() {
@@ -6017,7 +6025,7 @@ pub(crate) mod utils {
                     format!("arg{unnamed_arguments}")
                 };
 
-                assert!(!arg_name.is_empty());
+                assert_ne!("", arg_name);
                 let arg_name = ctx.rust_ident(arg_name);
 
                 quote! {
@@ -6060,7 +6068,7 @@ pub(crate) mod utils {
                     format!("arg{unnamed_arguments}")
                 };
 
-                assert!(!arg_name.is_empty());
+                assert_ne!("", arg_name);
                 let arg_name = ctx.rust_ident(arg_name);
 
                 quote! {

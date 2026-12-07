@@ -790,7 +790,7 @@ impl Cursor {
                     // `attr.name` and` attr.token_kind` are checked against unexposed attributes only.
                     if attr.kind == Some(kind) ||
                         (kind == CXCursor_UnexposedAttr &&
-                            cur.tokens().iter().any(|t| {
+                            cur.first_token().is_some_and(|t| {
                                 t.kind == attr.token_kind &&
                                     t.spelling() == attr.name
                             }))
@@ -960,7 +960,19 @@ impl Cursor {
 
     /// Gets the tokens that correspond to that cursor.
     pub(crate) fn tokens(&self) -> RawTokens<'_> {
-        RawTokens::new(self)
+        RawTokens::new(self, self.extent())
+    }
+
+    /// Gets the first token of this cursor.
+    ///
+    /// Unlike `tokens()`, this also works for cursors that come from a macro
+    /// expansion. The extent of those starts inside the macro definition but
+    /// ends at the expansion site, so tokenizing it yields everything in
+    /// between, or nothing at all if the macro is defined in another file.
+    pub(crate) fn first_token(&self) -> Option<ClangToken> {
+        let start = unsafe { clang_getRangeStart(self.extent()) };
+        let range = unsafe { clang_getRange(start, start) };
+        RawTokens::new(self, range).iter().next()
     }
 
     /// Gets the tokens that correspond to that cursor as  `cexpr` tokens.
@@ -998,10 +1010,9 @@ pub(crate) struct RawTokens<'a> {
 }
 
 impl<'a> RawTokens<'a> {
-    fn new(cursor: &'a Cursor) -> Self {
+    fn new(cursor: &'a Cursor, range: CXSourceRange) -> Self {
         let mut tokens = ptr::null_mut();
         let mut token_count = 0;
-        let range = cursor.extent();
         let tu = unsafe { clang_Cursor_getTranslationUnit(cursor.x) };
         unsafe { clang_tokenize(tu, range, &mut tokens, &mut token_count) };
         Self {
@@ -1274,7 +1285,15 @@ impl Type {
 
     /// Is this type const qualified?
     pub(crate) fn is_const(&self) -> bool {
-        unsafe { clang_isConstQualifiedType(self.x) != 0 }
+        let mut ty = *self;
+        while matches!(ty.kind(), CXType_ConstantArray | CXType_IncompleteArray)
+        {
+            match ty.elem_type() {
+                Some(elem) => ty = elem,
+                None => return false,
+            }
+        }
+        unsafe { clang_isConstQualifiedType(ty.x) != 0 }
     }
 
     #[inline]
@@ -2343,7 +2362,8 @@ impl EvalResult {
         })
     }
 
-    fn kind(&self) -> CXEvalResultKind {
+    /// Return the kind of the evaluation result.
+    pub(crate) fn kind(&self) -> CXEvalResultKind {
         unsafe { clang_EvalResult_getKind(self.x) }
     }
 
@@ -2382,6 +2402,30 @@ impl EvalResult {
         }
         #[allow(clippy::unnecessary_cast)]
         Some(value as i64)
+    }
+
+    /// Try to resolve the result into a string literal.
+    /// This returns `None` if the result is not immediately a string literal.
+    pub(crate) fn as_str_literal(&self) -> Option<Vec<u8>> {
+        if !matches!(
+            self.kind(),
+            CXEval_StrLiteral | CXEval_CFStr | CXEval_ObjCStrLiteral,
+        ) {
+            return None;
+        }
+        // Safety: we are only copying the content, not assuming a borrow.
+        // TODO(@dingxiangfei2009): LLVM Libclang does not return the true size
+        // of a string literal, which could be truncated due to a null character
+        // '\0' in the middle.
+        // Tracking issue: https://github.com/llvm/llvm-project/issues/69749
+        let value =
+            unsafe { CStr::from_ptr(clang_EvalResult_getAsStr(self.x)) };
+        Some(value.to_bytes().into())
+    }
+
+    /// Return the type of the value.
+    pub(crate) fn value_type(&self) -> Type {
+        self.ty
     }
 
     /// Evaluates the expression as a literal string, that may or may not be
