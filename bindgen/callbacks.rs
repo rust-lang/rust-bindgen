@@ -223,17 +223,16 @@ pub trait ParseCallbacks: fmt::Debug {
 
     /// Generate or block the bindings for the given item.
     ///
-    /// This method takes precedences over the `allowlist_*` options.
+    /// This method takes precedence over the `allowlist_*` and `blocklist_*` options.
     ///
-    /// If at least one of the parse callbacks returns `Block`, the generation of the bindings
-    /// for the item is blocked.
+    /// If any of the callbacks returns `Some(Block)`, the generation of the bindings for the
+    /// item is blocked.
     ///
-    /// If all the parse callbacks that don't return `None` return `Allow`, the bindings
-    /// for the item are generated.
+    /// Otherwise, if any of the callbacks returns `Some(Allow)`, the bindings for the item are
+    /// generated.
     ///
-    /// If all the parse callbacks return `None` (the default implementation), the `allowlist_*`
-    /// options are used instead.
-    ///
+    /// If all the callbacks return `None` (the default implementation), the `allowlist_*` and
+    /// `blocklist_*` options are used instead.
     fn allow_or_block_item(
         &self,
         _item: &ItemInfo,

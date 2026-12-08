@@ -1,5 +1,5 @@
 // bindgen-flags: --allowlist-item 'list_allowed_.*'
-// bindgen-parse-callbacks: allow-item
+// bindgen-parse-callbacks: allow-or-block-item
 
 struct allowed_my_struct {
     int a;

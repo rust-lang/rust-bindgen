@@ -1,5 +1,5 @@
 // bindgen-flags: --blocklist-item 'list_blocked_.*'
-// bindgen-parse-callbacks: block-item
+// bindgen-parse-callbacks: allow-or-block-item
 
 struct blocked_my_struct {
     int a;
