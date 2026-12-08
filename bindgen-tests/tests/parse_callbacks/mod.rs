@@ -181,6 +181,21 @@ impl ParseCallbacks for OperatorRename {
     }
 }
 
+#[derive(Debug)]
+struct AllowOrBlockItemCallback;
+
+impl ParseCallbacks for AllowOrBlockItemCallback {
+    fn allow_or_block_item(&self, item: &ItemInfo) -> Option<AllowOrBlockItem> {
+        if item.name.starts_with("allowed_") {
+            Some(AllowOrBlockItem::Allow)
+        } else if item.name.starts_with("blocked_") {
+            Some(AllowOrBlockItem::Block)
+        } else {
+            None
+        }
+    }
+}
+
 pub fn lookup(cb: &str) -> Box<dyn ParseCallbacks> {
     match cb {
         "enum-variant-rename" => Box::new(EnumVariantRename),
@@ -191,6 +206,7 @@ pub fn lookup(cb: &str) -> Box<dyn ParseCallbacks> {
         "wrap-as-variadic-fn" => Box::new(WrapAsVariadicFn),
         "type-visibility" => Box::new(TypeVisibility),
         "operator-rename" => Box::new(OperatorRename),
+        "allow-or-block-item" => Box::new(AllowOrBlockItemCallback),
         call_back => {
             if let Some(prefix) =
                 call_back.strip_prefix("remove-function-prefix-")
