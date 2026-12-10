@@ -9,6 +9,7 @@
 - [How to deal with bindgen generated padding fields?](#how-to-deal-with-bindgen-generated-padding-fields)
 - [How to generate bindings for a custom target?](#how-to-generate-bindings-for-a-custom-target)
 - [Why isn't `bindgen` generating documentation for system headers?](#why-isnt-bindgen-generating-documentation-for-system-headers)
+- [Why is my `enum` translated as `c_int` on one platform and `c_uint` on another?](#why-is-my-enum-translated-as-c_int-on-one-platform-and-c_uint-on-another)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -122,3 +123,51 @@ If you are using `bindgen` as a library, you should call
 By default, Bindgen does not generate documentation for system headers because
 `libclang` does not provide this information. To address this, you should call
 `builder.clang_arg("-fretain-comments-from-system-headers")` on your `builder`.
+
+### Why is my `enum` translated as `c_int` on one platform and `c_uint` on another?
+
+`bindgen` doesn't pick the integer type of an `enum` itself. It uses the type
+that `libclang` reports for the target, which is the same type that
+`std::underlying_type_t<Enum>` gives in C++.
+
+When an `enum` doesn't declare its underlying type, the C and C++ standards
+leave the choice to the compiler, and compilers make different choices on
+different targets. For example, given:
+
+```c
+enum TestEnum {
+  FOO,
+  BAR
+};
+```
+
+On Windows with the MSVC ABI the underlying type is always `int`, so you get:
+
+```rust,ignore
+pub const TestEnum_FOO: TestEnum = 0;
+pub const TestEnum_BAR: TestEnum = 1;
+pub type TestEnum = ::std::os::raw::c_int;
+```
+
+On Linux and macOS, an `enum` without negative values gets `unsigned int`
+instead, so `TestEnum` becomes `::std::os::raw::c_uint` there.
+
+The same applies to the `#[repr]` of `enum`s generated with the
+`--rustified-enum` style: it can be `u32` on one target and `i32` on another.
+
+To get the same type on every target, you can:
+
+* Give the `enum` a fixed underlying type in the header, if you control it.
+  This is supported in C++11 and C23, and `clang` also accepts it as an
+  extension in older C modes:
+
+  ```c
+  enum TestEnum : int {
+    FOO,
+    BAR
+  };
+  ```
+
+* Otherwise, refer to the generated type alias (`TestEnum` above) in your Rust
+  code instead of hard-coding `c_int` or `c_uint`, so that it compiles
+  whichever type was chosen.
