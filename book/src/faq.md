@@ -128,7 +128,8 @@ By default, Bindgen does not generate documentation for system headers because
 
 `bindgen` doesn't pick the integer type of an `enum` itself. It uses the type
 that `libclang` reports for the target, which is the same type that
-`std::underlying_type_t<Enum>` gives in C++.
+[`std::underlying_type_t<Enum>`](https://en.cppreference.com/cpp/types/underlying_type)
+gives in C++.
 
 When an `enum` doesn't declare its underlying type, the C and C++ standards
 leave the choice to the compiler, and compilers make different choices on
