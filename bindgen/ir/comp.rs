@@ -1,6 +1,6 @@
 //! Compound types (unions and structs) in our intermediate representation.
 
-use super::analysis::Sizedness;
+use super::analysis::{HasVtable, Sizedness};
 use super::annotations::Annotations;
 use super::context::{BindgenContext, FunctionId, ItemId, TypeId, VarId};
 use super::dot::DotAttributes;
@@ -218,6 +218,43 @@ impl Field {
             Field::Bitfields(BitfieldUnit { layout, .. }) => Some(layout),
             Field::DataMember(ref data) => {
                 ctx.resolve_type(data.ty).layout(ctx)
+            }
+        }
+    }
+
+    /// Get the offset of this field within its struct, in bits, if known.
+    pub(crate) fn offset(&self) -> Option<usize> {
+        match *self {
+            Field::Bitfields(ref unit) => unit.offset(),
+            Field::DataMember(ref data) => data.offset(),
+        }
+    }
+
+    /// Collect the names that codegen generates for this field.
+    fn generated_names(&self, names: &mut Vec<String>) {
+        match *self {
+            Field::DataMember(ref data) => {
+                if let Some(name) = data.name() {
+                    names.push(name.to_owned());
+                }
+            }
+            Field::Bitfields(ref unit) => {
+                let nth = unit.nth();
+                names.push(format!("_bitfield_{nth}"));
+                names.push(format!("fn new_bitfield_{nth}"));
+
+                for bitfield in unit.bitfields() {
+                    if bitfield.name().is_none() {
+                        continue;
+                    }
+
+                    let getter = bitfield.getter_name();
+                    let setter = bitfield.setter_name();
+                    names.push(format!("fn {getter}"));
+                    names.push(format!("fn {setter}"));
+                    names.push(format!("fn {getter}_raw"));
+                    names.push(format!("fn {setter}_raw"));
+                }
             }
         }
     }
@@ -1041,6 +1078,55 @@ impl Base {
     }
 }
 
+/// How the storage of a base class is represented in the struct that gets
+/// generated for a class that derives from it.
+///
+/// See [`CompInfo::base_storage`].
+#[derive(Debug)]
+pub(crate) enum BaseStorage<'a> {
+    /// The base is a single field, which has the type of the base.
+    Field(&'a Base),
+
+    /// The members of the base are members of the derived struct themselves.
+    Inline {
+        /// The base class.
+        base: &'a Base,
+        /// The item of the base class.
+        item: &'a Item,
+        /// The type of the base class.
+        comp: &'a CompInfo,
+        /// The storage of the base classes of the base class.
+        bases: Vec<BaseStorage<'a>>,
+    },
+}
+
+impl BaseStorage<'_> {
+    /// See [`Field::generated_names`].
+    fn generated_names(&self, ctx: &BindgenContext, names: &mut Vec<String>) {
+        match *self {
+            BaseStorage::Field(base) => names.push(base.field_name.clone()),
+            BaseStorage::Inline {
+                item,
+                comp,
+                ref bases,
+                ..
+            } => {
+                if item.has_vtable_ptr(ctx) {
+                    names.push("vtable_".to_owned());
+                }
+
+                for base in bases {
+                    base.generated_names(ctx, names);
+                }
+
+                for field in comp.fields() {
+                    field.generated_names(names);
+                }
+            }
+        }
+    }
+}
+
 /// A compound type.
 ///
 /// Either a struct or union, a compound type is built up from the combination
@@ -1320,6 +1406,167 @@ impl CompInfo {
         &self.base_members
     }
 
+    /// Compute how the base classes of this type that require storage have to
+    /// be stored in the struct that is generated for it, in order.
+    ///
+    /// Normally, every base class is a field of its own. But the Itanium C++
+    /// ABI puts the members of a derived class right after the members of its
+    /// base class, which is inside of the tail padding of the base class if
+    /// the base class has any, and isn't POD:
+    ///
+    /// ```c++
+    /// struct Base { virtual ~Base(); int a; }; // 12 bytes, padded to 16
+    /// struct Derived : Base { bool b; }; // `b` is at offset 12, not at 16
+    /// ```
+    ///
+    /// A field of type `Base` takes up all 16 bytes, which leaves no way of
+    /// putting `b` where it belongs. So such a base class is stored as its
+    /// members instead, which then get laid out the same way as in C++.
+    ///
+    /// Returns `None` if the members of this type start inside of a base
+    /// class in a way that can't be represented like that, in which case the
+    /// only way of getting the layout of this type right is to make it
+    /// opaque.
+    ///
+    /// This depends on the results of the `HasVtable` and sizedness analyses.
+    pub(crate) fn base_storage<'a>(
+        &'a self,
+        ctx: &'a BindgenContext,
+        item: &Item,
+    ) -> Option<Vec<BaseStorage<'a>>> {
+        let storage = self.base_storage_followed_by(ctx, item, None)?;
+
+        if storage
+            .iter()
+            .any(|base| matches!(base, BaseStorage::Inline { .. }))
+        {
+            // The members of the base classes can't be members of this
+            // struct too if they are called the same as its own.
+            let mut names = vec![];
+
+            for base in &storage {
+                base.generated_names(ctx, &mut names);
+            }
+
+            for field in self.fields() {
+                field.generated_names(&mut names);
+            }
+
+            let total = names.len();
+            names.sort_unstable();
+            names.dedup();
+
+            if names.len() != total {
+                return None;
+            }
+        }
+
+        Some(storage)
+    }
+
+    /// The implementation of [`CompInfo::base_storage`].
+    ///
+    /// `following` is the offset in bytes of whatever comes after this type,
+    /// if this type is a base class that is itself being stored inline.
+    fn base_storage_followed_by<'a>(
+        &'a self,
+        ctx: &'a BindgenContext,
+        item: &Item,
+        following: Option<usize>,
+    ) -> Option<Vec<BaseStorage<'a>>> {
+        let bases = self
+            .base_members()
+            .iter()
+            .filter(|base| base.requires_storage(ctx))
+            .collect::<Vec<_>>();
+
+        let first_field = self.fields().first();
+
+        // What comes after the base classes are the fields of this type. If
+        // it doesn't have any, then it ends where its base classes do, so
+        // it's whatever comes after this type.
+        let next = match first_field {
+            Some(field) => field.offset().map(|offset| offset / 8),
+            None => following,
+        };
+
+        // The offset of the first field is only unknown for types whose own
+        // layout is unknown too, i.e. templates, unless it's an anonymous
+        // struct or union that clang doesn't report an offset for (see
+        // `anonymous_field_offset`).
+        if first_field.is_some() &&
+            next.is_none() &&
+            !bases.is_empty() &&
+            item.as_type().is_some_and(|ty| ty.layout(ctx).is_some())
+        {
+            return None;
+        }
+
+        let mut storage = Vec::with_capacity(bases.len());
+        let mut offset = if item.has_vtable_ptr(ctx) {
+            ctx.target_pointer_size()
+        } else {
+            0
+        };
+
+        for (index, base) in bases.iter().enumerate() {
+            let Some(layout) = ctx.resolve_type(base.ty).layout(ctx) else {
+                storage.push(BaseStorage::Field(base));
+                continue;
+            };
+
+            let start = align_to(offset, layout.align);
+            let end = start + layout.size;
+            offset = end;
+
+            // The offsets of the base classes themselves aren't known, so
+            // there is no telling whether one of them starts inside of the
+            // one before it. Only the fields have offsets.
+            let overlapped =
+                index == bases.len() - 1 && next.is_some_and(|next| next < end);
+
+            if !overlapped {
+                storage.push(BaseStorage::Field(base));
+                continue;
+            }
+
+            // Only a base at the beginning of the struct can be stored inline,
+            // since the offsets of its fields are relative to the base.
+            if start != 0 {
+                return None;
+            }
+
+            let item = base
+                .ty
+                .into_resolver()
+                .through_type_refs()
+                .through_type_aliases()
+                .resolve(ctx);
+
+            let TypeKind::Comp(ref comp) = *item.as_type()?.kind() else {
+                return None;
+            };
+
+            if comp.is_union() ||
+                item.is_opaque(ctx, &()) ||
+                item.is_blocklisted(ctx) ||
+                !item.all_template_params(ctx).is_empty()
+            {
+                return None;
+            }
+
+            let bases = comp.base_storage_followed_by(ctx, item, next)?;
+            storage.push(BaseStorage::Inline {
+                base,
+                item,
+                comp,
+                bases,
+            });
+        }
+
+        Some(storage)
+    }
+
     /// Construct a new compound type from a Clang type.
     pub(crate) fn from_ty(
         potential_id: ItemId,
@@ -1503,7 +1750,10 @@ impl CompInfo {
                         {
                             let ty = cur.cur_type();
                             let public = cur.public_accessible();
-                            let offset = cur.offset_of_field().ok();
+                            let offset =
+                                cur.offset_of_field().ok().or_else(|| {
+                                    anonymous_field_offset(cursor, cur)
+                                });
 
                             maybe_anonymous_struct_field =
                                 Some((inner, ty, public, offset));
@@ -1834,6 +2084,43 @@ impl CompInfo {
 
         (true, all_can_copy)
     }
+}
+
+/// Get the offset of an anonymous struct or union member in its containing
+/// record, in bits.
+///
+/// Anonymous structs and unions have no field declaration of their own, so
+/// clang doesn't report an offset for them. Their members are members of the
+/// containing record too, though, so the anonymous record's offset is the
+/// offset of any of its members that is at offset zero within it.
+fn anonymous_field_offset(
+    parent: clang::Cursor,
+    anonymous: clang::Cursor,
+) -> Option<usize> {
+    use clang_sys::*;
+
+    let parent_ty = parent.cur_type();
+    let mut offset = None;
+
+    anonymous.visit(|field| {
+        let is_first_field = field.kind() == CXCursor_FieldDecl &&
+            !field.spelling().is_empty() &&
+            field.offset_of_field().is_ok_and(|offset| offset == 0);
+
+        if !is_first_field {
+            return CXChildVisit_Continue;
+        }
+
+        offset = parent_ty.offset_of_field(&field.spelling());
+
+        if offset.is_some() {
+            CXChildVisit_Break
+        } else {
+            CXChildVisit_Continue
+        }
+    });
+
+    offset
 }
 
 impl DotAttributes for CompInfo {

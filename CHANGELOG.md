@@ -254,6 +254,7 @@
 - Fixed a panic when generating bindings for Objective-C methods that declare C-style parameters (#3488).
 - Fixed a panic when an Objective-C method returns `Class`. The `Class` type is now generated as `*mut objc::runtime::Class` instead of an interface named after the enclosing declaration (#3484).
 - Fixed a stack overflow when generating bindings for nested alias template instantiations such as `U<U<int>>` (#3478).
+- Fixed the layout of classes that reuse the tail padding of a base class by inlining the base class's members into the derived struct. Classes where that isn't possible, for example when the base class and the derived class have members with the same name, are now generated as opaque.
 
 ## Security
 

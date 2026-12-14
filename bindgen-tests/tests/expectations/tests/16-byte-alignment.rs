@@ -44,6 +44,9 @@ const _: () = {
         "Alignment of rte_ipv4_tuple__bindgen_ty_1",
     ][::std::mem::align_of::<rte_ipv4_tuple__bindgen_ty_1>() - 4usize];
     [
+        "Offset of field: rte_ipv4_tuple__bindgen_ty_1::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_ipv4_tuple__bindgen_ty_1, __bindgen_anon_1) - 0usize];
+    [
         "Offset of field: rte_ipv4_tuple__bindgen_ty_1::sctp_tag",
     ][::std::mem::offset_of!(rte_ipv4_tuple__bindgen_ty_1, sctp_tag) - 0usize];
 };
@@ -66,6 +69,9 @@ const _: () = {
     [
         "Offset of field: rte_ipv4_tuple::dst_addr",
     ][::std::mem::offset_of!(rte_ipv4_tuple, dst_addr) - 4usize];
+    [
+        "Offset of field: rte_ipv4_tuple::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_ipv4_tuple, __bindgen_anon_1) - 8usize];
 };
 impl Default for rte_ipv4_tuple {
     fn default() -> Self {
@@ -121,6 +127,9 @@ const _: () = {
         "Alignment of rte_ipv6_tuple__bindgen_ty_1",
     ][::std::mem::align_of::<rte_ipv6_tuple__bindgen_ty_1>() - 4usize];
     [
+        "Offset of field: rte_ipv6_tuple__bindgen_ty_1::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_ipv6_tuple__bindgen_ty_1, __bindgen_anon_1) - 0usize];
+    [
         "Offset of field: rte_ipv6_tuple__bindgen_ty_1::sctp_tag",
     ][::std::mem::offset_of!(rte_ipv6_tuple__bindgen_ty_1, sctp_tag) - 0usize];
 };
@@ -143,6 +152,9 @@ const _: () = {
     [
         "Offset of field: rte_ipv6_tuple::dst_addr",
     ][::std::mem::offset_of!(rte_ipv6_tuple, dst_addr) - 16usize];
+    [
+        "Offset of field: rte_ipv6_tuple::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_ipv6_tuple, __bindgen_anon_1) - 32usize];
 };
 impl Default for rte_ipv6_tuple {
     fn default() -> Self {

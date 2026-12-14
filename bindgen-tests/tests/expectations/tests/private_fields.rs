@@ -729,6 +729,12 @@ const _: () = {
 const _: () = {
     ["Size of WithAnonStruct"][::std::mem::size_of::<WithAnonStruct>() - 8usize];
     ["Alignment of WithAnonStruct"][::std::mem::align_of::<WithAnonStruct>() - 4usize];
+    [
+        "Offset of field: WithAnonStruct::__bindgen_anon_1",
+    ][::std::mem::offset_of!(WithAnonStruct, __bindgen_anon_1) - 0usize];
+    [
+        "Offset of field: WithAnonStruct::__bindgen_anon_2",
+    ][::std::mem::offset_of!(WithAnonStruct, __bindgen_anon_2) - 4usize];
 };
 #[repr(C)]
 #[derive(Copy, Clone)]

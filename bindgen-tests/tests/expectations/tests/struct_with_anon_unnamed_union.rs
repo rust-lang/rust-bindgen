@@ -36,6 +36,9 @@ impl Default for foo__bindgen_ty_1 {
 const _: () = {
     ["Size of foo"][::std::mem::size_of::<foo>() - 4usize];
     ["Alignment of foo"][::std::mem::align_of::<foo>() - 4usize];
+    [
+        "Offset of field: foo::__bindgen_anon_1",
+    ][::std::mem::offset_of!(foo, __bindgen_anon_1) - 0usize];
 };
 impl Default for foo {
     fn default() -> Self {

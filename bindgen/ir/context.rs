@@ -1287,6 +1287,14 @@ If you encounter an error missing from this list, please file an issue or a PR!"
         self.sizedness = Some(analyze::<SizednessAnalysis>(self));
     }
 
+    /// Whether the analyses that [`CompInfo::base_storage`] depends on have
+    /// run yet.
+    ///
+    /// [`CompInfo::base_storage`]: crate::ir::comp::CompInfo::base_storage
+    pub(crate) fn can_compute_base_storage(&self) -> bool {
+        self.have_vtable.is_some() && self.sizedness.is_some()
+    }
+
     /// Look up whether the type with the given ID is sized or not.
     pub(crate) fn lookup_sizedness(&self, id: TypeId) -> SizednessResult {
         assert!(

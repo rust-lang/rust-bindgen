@@ -60,6 +60,8 @@ const _: () = {
 const _: () = {
     ["Size of color"][::std::mem::size_of::<color>() - 3usize];
     ["Alignment of color"][::std::mem::align_of::<color>() - 1usize];
+    ["Offset of field: color::u1"][::std::mem::offset_of!(color, u1) - 0usize];
+    ["Offset of field: color::u2"][::std::mem::offset_of!(color, u2) - 0usize];
     ["Offset of field: color::v3"][::std::mem::offset_of!(color, v3) - 0usize];
 };
 impl Default for color {

@@ -771,6 +771,9 @@ const _: () = {
     [
         "Offset of field: rte_mbuf__bindgen_ty_2::packet_type",
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_2, packet_type) - 0usize];
+    [
+        "Offset of field: rte_mbuf__bindgen_ty_2::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_2, __bindgen_anon_1) - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_2 {
     fn default() -> Self {
@@ -845,6 +848,11 @@ const _: () = {
     ][::std::mem::align_of::<rte_mbuf__bindgen_ty_3__bindgen_ty_1__bindgen_ty_1>()
         - 4usize];
     [
+        "Offset of field: rte_mbuf__bindgen_ty_3__bindgen_ty_1__bindgen_ty_1::__bindgen_anon_1",
+    ][::std::mem::offset_of!(
+        rte_mbuf__bindgen_ty_3__bindgen_ty_1__bindgen_ty_1, __bindgen_anon_1
+    ) - 0usize];
+    [
         "Offset of field: rte_mbuf__bindgen_ty_3__bindgen_ty_1__bindgen_ty_1::lo",
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_3__bindgen_ty_1__bindgen_ty_1, lo)
         - 0usize];
@@ -866,6 +874,10 @@ const _: () = {
     [
         "Alignment of rte_mbuf__bindgen_ty_3__bindgen_ty_1",
     ][::std::mem::align_of::<rte_mbuf__bindgen_ty_3__bindgen_ty_1>() - 4usize];
+    [
+        "Offset of field: rte_mbuf__bindgen_ty_3__bindgen_ty_1::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_3__bindgen_ty_1, __bindgen_anon_1)
+        - 0usize];
     [
         "Offset of field: rte_mbuf__bindgen_ty_3__bindgen_ty_1::hi",
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_3__bindgen_ty_1, hi) - 4usize];
@@ -1311,6 +1323,9 @@ const _: () = {
     [
         "Offset of field: rte_mbuf__bindgen_ty_5::tx_offload",
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_5, tx_offload) - 0usize];
+    [
+        "Offset of field: rte_mbuf__bindgen_ty_5::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_5, __bindgen_anon_1) - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_5 {
     fn default() -> Self {
@@ -1344,6 +1359,9 @@ const _: () = {
         "Offset of field: rte_mbuf::data_off",
     ][::std::mem::offset_of!(rte_mbuf, data_off) - 18usize];
     [
+        "Offset of field: rte_mbuf::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_mbuf, __bindgen_anon_1) - 20usize];
+    [
         "Offset of field: rte_mbuf::nb_segs",
     ][::std::mem::offset_of!(rte_mbuf, nb_segs) - 22usize];
     [
@@ -1355,6 +1373,9 @@ const _: () = {
     [
         "Offset of field: rte_mbuf::rx_descriptor_fields1",
     ][::std::mem::offset_of!(rte_mbuf, rx_descriptor_fields1) - 32usize];
+    [
+        "Offset of field: rte_mbuf::__bindgen_anon_2",
+    ][::std::mem::offset_of!(rte_mbuf, __bindgen_anon_2) - 32usize];
     [
         "Offset of field: rte_mbuf::pkt_len",
     ][::std::mem::offset_of!(rte_mbuf, pkt_len) - 36usize];
@@ -1377,11 +1398,17 @@ const _: () = {
         "Offset of field: rte_mbuf::cacheline1",
     ][::std::mem::offset_of!(rte_mbuf, cacheline1) - 64usize];
     [
+        "Offset of field: rte_mbuf::__bindgen_anon_3",
+    ][::std::mem::offset_of!(rte_mbuf, __bindgen_anon_3) - 64usize];
+    [
         "Offset of field: rte_mbuf::pool",
     ][::std::mem::offset_of!(rte_mbuf, pool) - 72usize];
     [
         "Offset of field: rte_mbuf::next",
     ][::std::mem::offset_of!(rte_mbuf, next) - 80usize];
+    [
+        "Offset of field: rte_mbuf::__bindgen_anon_4",
+    ][::std::mem::offset_of!(rte_mbuf, __bindgen_anon_4) - 88usize];
     [
         "Offset of field: rte_mbuf::priv_size",
     ][::std::mem::offset_of!(rte_mbuf, priv_size) - 96usize];

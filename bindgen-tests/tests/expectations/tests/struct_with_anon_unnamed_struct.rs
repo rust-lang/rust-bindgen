@@ -27,4 +27,7 @@ const _: () = {
 const _: () = {
     ["Size of foo"][::std::mem::size_of::<foo>() - 8usize];
     ["Alignment of foo"][::std::mem::align_of::<foo>() - 4usize];
+    [
+        "Offset of field: foo::__bindgen_anon_1",
+    ][::std::mem::offset_of!(foo, __bindgen_anon_1) - 0usize];
 };

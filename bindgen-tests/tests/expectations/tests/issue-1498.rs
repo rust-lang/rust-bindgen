@@ -56,6 +56,9 @@ const _: () = {
         "Offset of field: rte_memseg::phys_addr",
     ][::std::mem::offset_of!(rte_memseg, phys_addr) - 0usize];
     [
+        "Offset of field: rte_memseg::__bindgen_anon_1",
+    ][::std::mem::offset_of!(rte_memseg, __bindgen_anon_1) - 8usize];
+    [
         "Offset of field: rte_memseg::len",
     ][::std::mem::offset_of!(rte_memseg, len) - 16usize];
     [

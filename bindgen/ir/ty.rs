@@ -379,7 +379,14 @@ impl IsOpaque for Type {
             TypeKind::TemplateInstantiation(ref inst) => {
                 inst.is_opaque(ctx, item)
             }
-            TypeKind::Comp(ref comp) => comp.is_opaque(ctx, &self.layout(ctx)),
+            TypeKind::Comp(ref comp) => {
+                comp.is_opaque(ctx, &self.layout(ctx)) ||
+                    // `base_storage` needs the vtable and sizedness analyses,
+                    // which ask whether types are opaque themselves, so only
+                    // check it once they have run.
+                    (ctx.can_compute_base_storage() &&
+                        comp.base_storage(ctx, item).is_none())
+            }
             TypeKind::ResolvedTypeRef(to) => to.is_opaque(ctx, &()),
             _ => false,
         }

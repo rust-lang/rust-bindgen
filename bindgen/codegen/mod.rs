@@ -30,8 +30,8 @@ use crate::ir::annotations::{
     Annotations, FieldAccessorKind, FieldVisibilityKind,
 };
 use crate::ir::comp::{
-    Bitfield, BitfieldUnit, CompInfo, CompKind, Field, FieldData, FieldMethods,
-    Method, MethodKind,
+    BaseStorage, Bitfield, BitfieldUnit, CompInfo, CompKind, Field, FieldData,
+    FieldMethods, Method, MethodKind,
 };
 use crate::ir::context::{BindgenContext, ItemId};
 use crate::ir::derive::{
@@ -61,6 +61,7 @@ use quote::{ToTokens, TokenStreamExt};
 use crate::{Entry, HashMap, HashSet};
 use std::borrow::Cow;
 use std::cell::Cell;
+use std::cmp;
 use std::collections::VecDeque;
 use std::ffi::CStr;
 use std::fmt::{self, Write};
@@ -1382,8 +1383,17 @@ impl TryToRustTy for Vtable<'_> {
         ctx: &BindgenContext,
         _: &(),
     ) -> error::Result<syn::Type> {
-        let name = ctx.rust_ident(self.canonical_name(ctx));
-        Ok(syn::parse_quote! { #name })
+        // The members of a base class may be inlined into a struct in another
+        // module, so refer to the vtable by its full path.
+        let mut path = ctx
+            .resolve_item(self.item_id)
+            .namespace_aware_canonical_path(ctx);
+        path.pop();
+        path.push(self.canonical_name(ctx));
+
+        let tokens =
+            proc_macro2::TokenStream::from_str(&path.join("::")).unwrap();
+        Ok(syn::parse_quote! { #tokens })
     }
 }
 
@@ -1486,6 +1496,7 @@ trait FieldCodegen<'a> {
         &self,
         ctx: &BindgenContext,
         visibility_kind: FieldVisibilityKind,
+        inherited_visibility: FieldVisibilityKind,
         accessor_kind: FieldAccessorKind,
         parent: &CompInfo,
         parent_item: &Item,
@@ -1507,6 +1518,7 @@ impl FieldCodegen<'_> for Field {
         &self,
         ctx: &BindgenContext,
         visibility_kind: FieldVisibilityKind,
+        inherited_visibility: FieldVisibilityKind,
         accessor_kind: FieldAccessorKind,
         parent: &CompInfo,
         parent_item: &Item,
@@ -1525,6 +1537,7 @@ impl FieldCodegen<'_> for Field {
                 data.codegen(
                     ctx,
                     visibility_kind,
+                    inherited_visibility,
                     accessor_kind,
                     parent,
                     parent_item,
@@ -1540,6 +1553,7 @@ impl FieldCodegen<'_> for Field {
                 unit.codegen(
                     ctx,
                     visibility_kind,
+                    inherited_visibility,
                     accessor_kind,
                     parent,
                     parent_item,
@@ -1585,6 +1599,7 @@ impl FieldCodegen<'_> for FieldData {
         &self,
         ctx: &BindgenContext,
         parent_visibility_kind: FieldVisibilityKind,
+        inherited_visibility: FieldVisibilityKind,
         accessor_kind: FieldAccessorKind,
         parent: &CompInfo,
         parent_item: &Item,
@@ -1688,6 +1703,7 @@ impl FieldCodegen<'_> for FieldData {
         let visibility = compute_visibility(
             ctx,
             self.is_public(),
+            inherited_visibility,
             ctx.options().last_callback(|cb| {
                 cb.field_visibility(FieldInfo {
                     type_name: &parent_item.canonical_name(ctx),
@@ -1866,14 +1882,18 @@ fn access_specifier(
 /// 3. If we do not respect visibility modifiers, the result depends on the `annotation`,
 ///    if any, or the passed `default_kind`.
 ///
+/// 4. A field inherited from a base class that isn't publicly inherited is
+///    never more visible than `inherited_visibility`.
+///
 fn compute_visibility(
     ctx: &BindgenContext,
     is_declared_public: bool,
+    inherited_visibility: FieldVisibilityKind,
     callback_override: Option<FieldVisibilityKind>,
     annotations: &Annotations,
     default_kind: FieldVisibilityKind,
 ) -> FieldVisibilityKind {
-    callback_override
+    let visibility = callback_override
         .or_else(|| annotations.visibility_kind())
         .unwrap_or_else(|| {
             match (is_declared_public, ctx.options().respect_cxx_access_specs) {
@@ -1890,7 +1910,9 @@ fn compute_visibility(
                     default_kind
                 }
             }
-        })
+        });
+
+    cmp::min(visibility, inherited_visibility)
 }
 
 impl FieldCodegen<'_> for BitfieldUnit {
@@ -1900,6 +1922,7 @@ impl FieldCodegen<'_> for BitfieldUnit {
         &self,
         ctx: &BindgenContext,
         visibility_kind: FieldVisibilityKind,
+        inherited_visibility: FieldVisibilityKind,
         accessor_kind: FieldAccessorKind,
         parent: &CompInfo,
         parent_item: &Item,
@@ -1960,6 +1983,7 @@ impl FieldCodegen<'_> for BitfieldUnit {
             bf.codegen(
                 ctx,
                 visibility_kind,
+                inherited_visibility,
                 accessor_kind,
                 parent,
                 parent_item,
@@ -2072,6 +2096,7 @@ impl<'a> FieldCodegen<'a> for Bitfield {
         &self,
         ctx: &BindgenContext,
         visibility_kind: FieldVisibilityKind,
+        inherited_visibility: FieldVisibilityKind,
         _accessor_kind: FieldAccessorKind,
         parent: &CompInfo,
         parent_item: &Item,
@@ -2136,6 +2161,7 @@ impl<'a> FieldCodegen<'a> for Bitfield {
         *bitfield_visibility = compute_visibility(
             ctx,
             self.is_public(),
+            inherited_visibility,
             override_visibility,
             self.annotations(),
             visibility_kind,
@@ -2248,6 +2274,112 @@ impl<'a> FieldCodegen<'a> for Bitfield {
     }
 }
 
+/// Generate the fields that store the base classes of a struct.
+#[allow(clippy::too_many_arguments)]
+fn codegen_base_storage(
+    ctx: &BindgenContext,
+    bases: &[BaseStorage<'_>],
+    result: &mut CodegenResult<'_>,
+    struct_layout: &mut StructLayoutTracker<'_>,
+    visibility_kind: FieldVisibilityKind,
+    accessor_kind: FieldAccessorKind,
+    fields: &mut Vec<proc_macro2::TokenStream>,
+    methods: &mut Vec<proc_macro2::TokenStream>,
+) {
+    for base in bases {
+        match *base {
+            BaseStorage::Field(base) => {
+                let inner_item = ctx.resolve_item(base.ty);
+                let inner = inner_item
+                    .to_rust_ty_or_opaque(ctx, &())
+                    .with_implicit_template_params(ctx, inner_item);
+                let field_name = ctx.rust_ident(&base.field_name);
+
+                struct_layout.saw_base(inner_item.expect_type());
+
+                let visibility = match (
+                    base.is_public(),
+                    ctx.options().respect_cxx_access_specs,
+                ) {
+                    (true, true) => FieldVisibilityKind::Public,
+                    (false, true) => FieldVisibilityKind::Private,
+                    _ => ctx.options().default_visibility,
+                };
+
+                let access_spec = access_specifier(visibility);
+                fields.push(quote! {
+                    #access_spec #field_name: #inner,
+                });
+            }
+            BaseStorage::Inline {
+                base,
+                item,
+                comp,
+                ref bases,
+            } => {
+                // A member of a base class that isn't publicly inherited isn't
+                // publicly accessible through the derived class either.
+                let inherited_visibility =
+                    if ctx.options().respect_cxx_access_specs &&
+                        !base.is_public()
+                    {
+                        FieldVisibilityKind::Private
+                    } else {
+                        FieldVisibilityKind::Public
+                    };
+
+                // The vtable type itself is generated along with the base's
+                // own struct, so only the pointer goes here.
+                if item.has_vtable_ptr(ctx) {
+                    let vtable_type = Vtable::new(item.id(), comp)
+                        .try_to_rust_ty(ctx, &())
+                        .expect("vtable to Rust type conversion is infallible")
+                        .to_ptr(true);
+
+                    let visibility =
+                        cmp::min(visibility_kind, inherited_visibility);
+                    let access_spec = access_specifier(visibility);
+                    fields.push(quote! {
+                        #access_spec vtable_: #vtable_type ,
+                    });
+
+                    struct_layout.saw_vtable();
+                }
+
+                codegen_base_storage(
+                    ctx,
+                    bases,
+                    result,
+                    struct_layout,
+                    visibility_kind,
+                    accessor_kind,
+                    fields,
+                    methods,
+                );
+
+                for field in comp.fields() {
+                    field.codegen(
+                        ctx,
+                        visibility_kind,
+                        inherited_visibility,
+                        accessor_kind,
+                        comp,
+                        item,
+                        // Something always comes after a base that is
+                        // stored like this.
+                        false,
+                        result,
+                        struct_layout,
+                        fields,
+                        methods,
+                        (),
+                    );
+                }
+            }
+        }
+    }
+}
+
 impl CodeGenerator for CompInfo {
     type Extra = Item;
     type Return = ();
@@ -2318,6 +2450,11 @@ impl CodeGenerator for CompInfo {
             });
         }
 
+        let struct_accessor_kind = item
+            .annotations()
+            .accessor_kind()
+            .unwrap_or(FieldAccessorKind::None);
+        let mut methods = vec![];
         if !is_opaque {
             if item.has_vtable_ptr(ctx) {
                 let vtable = Vtable::new(item.id(), self);
@@ -2335,46 +2472,27 @@ impl CodeGenerator for CompInfo {
                 struct_layout.saw_vtable();
             }
 
-            for base in self.base_members() {
-                if !base.requires_storage(ctx) {
-                    continue;
-                }
+            let base_storage = self
+                .base_storage(ctx, item)
+                .expect("an opaque type should not be generated");
 
-                let inner_item = ctx.resolve_item(base.ty);
-                let inner = inner_item
-                    .to_rust_ty_or_opaque(ctx, &())
-                    .with_implicit_template_params(ctx, inner_item);
-                let field_name = ctx.rust_ident(&base.field_name);
+            codegen_base_storage(
+                ctx,
+                &base_storage,
+                result,
+                &mut struct_layout,
+                visibility,
+                struct_accessor_kind,
+                &mut fields,
+                &mut methods,
+            );
 
-                struct_layout.saw_base(inner_item.expect_type());
-
-                let visibility = match (
-                    base.is_public(),
-                    ctx.options().respect_cxx_access_specs,
-                ) {
-                    (true, true) => FieldVisibilityKind::Public,
-                    (false, true) => FieldVisibilityKind::Private,
-                    _ => ctx.options().default_visibility,
-                };
-
-                let access_spec = access_specifier(visibility);
-                fields.push(quote! {
-                    #access_spec #field_name: #inner,
-                });
-            }
-        }
-
-        let mut methods = vec![];
-        if !is_opaque {
-            let struct_accessor_kind = item
-                .annotations()
-                .accessor_kind()
-                .unwrap_or(FieldAccessorKind::None);
             let field_decls = self.fields();
             for (idx, field) in field_decls.iter().enumerate() {
                 field.codegen(
                     ctx,
                     visibility,
+                    FieldVisibilityKind::Public,
                     struct_accessor_kind,
                     self,
                     item,
