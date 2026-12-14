@@ -8,6 +8,7 @@
 - [Does `bindgen` support the C++ Standard Template Library (STL)?](#does-bindgen-support-the-c-standard-template-library-stl)
 - [How to deal with bindgen generated padding fields?](#how-to-deal-with-bindgen-generated-padding-fields)
 - [How to generate bindings for a custom target?](#how-to-generate-bindings-for-a-custom-target)
+- [Why does `bindgen` report `fatal error: 'stddef.h' file not found`?](#why-does-bindgen-report-fatal-error-stddefh-file-not-found)
 - [Why isn't `bindgen` generating documentation for system headers?](#why-isnt-bindgen-generating-documentation-for-system-headers)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -116,6 +117,43 @@ $ bindgen <input_headers> -- --target=armv7a-none-eabi
 ```
 If you are using `bindgen` as a library, you should call
 `builder.clang_arg("--target=armv7a-none-eabi")` on your `builder`.
+
+### Why does `bindgen` report `fatal error: 'stddef.h' file not found`?
+
+Clang couldn't find `stddef.h` while parsing your header. To see which
+directories it searched, add `-v` to the Clang arguments in your failing
+command. Keep any existing arguments. For example:
+
+```bash
+$ bindgen wrapper.h -- -v
+```
+
+Check the directories between `search starts here:` and `End of search list.`
+The list can be empty. In that case, Clang may omit the
+`#include <...> search starts here:` line entirely.
+
+For a native build, run `clang -print-resource-dir` with a `clang` that matches
+the `libclang` used by `bindgen`. If the command is unavailable, check that
+the [Clang executable](requirements.md#clang) is installed and on your `PATH`.
+Look for `include/stddef.h` under the directory the command prints.
+
+* If the file is missing, install or restore the built-in headers for your
+  version of Clang.
+* If the file exists but its directory isn't listed, check whether a flag
+  such as `-nostdinc` disabled the default search paths. Remove it if unintended.
+  If you need to keep `-nostdinc`, append `-isystem` and the directory to
+  your existing Clang arguments. For example:
+
+  ```bash
+  $ bindgen wrapper.h -- -nostdinc -isystem "$(clang -print-resource-dir)/include"
+  ```
+
+  In Rust, pass the same arguments with
+  `builder.clang_args(["-isystem", "/path/to/clang/resource/dir/include"])`.
+
+When cross-compiling, check the target and sysroot used by your C or C++
+build before adding any paths. Using host system headers can produce bindings
+for the wrong platform.
 
 ### Why isn't `bindgen` generating documentation for system headers?
 
