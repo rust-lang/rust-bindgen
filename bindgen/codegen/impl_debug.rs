@@ -9,6 +9,7 @@ pub(crate) fn gen_debug_impl(
     fields: &[Field],
     item: &Item,
     kind: CompKind,
+    packed: bool,
 ) -> proc_macro2::TokenStream {
     let struct_name = item.canonical_name(ctx);
     let mut format_string = format!("{struct_name} {{{{ ");
@@ -39,6 +40,14 @@ pub(crate) fn gen_debug_impl(
     }
 
     format_string.push_str(" }}");
+
+    if packed {
+        tokens = tokens
+            .into_iter()
+            .map(|value| quote! {{ #value }})
+            .collect();
+    }
+
     tokens.insert(0, quote! { #format_string });
 
     let prefix = ctx.trait_prefix();
