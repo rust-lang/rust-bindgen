@@ -39,6 +39,9 @@ const _: () = {
     ["Size of pixel"][::std::mem::size_of::<pixel>() - 4usize];
     ["Alignment of pixel"][::std::mem::align_of::<pixel>() - 4usize];
     ["Offset of field: pixel::rgba"][::std::mem::offset_of!(pixel, rgba) - 0usize];
+    [
+        "Offset of field: pixel::__bindgen_anon_1",
+    ][::std::mem::offset_of!(pixel, __bindgen_anon_1) - 0usize];
 };
 impl Default for pixel {
     fn default() -> Self {

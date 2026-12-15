@@ -122,6 +122,12 @@ const _: () = {
     [
         "Alignment of bpf_array__bindgen_ty_1",
     ][::std::mem::align_of::<bpf_array__bindgen_ty_1>() - 1usize];
+    [
+        "Offset of field: bpf_array__bindgen_ty_1::__bindgen_anon_1",
+    ][::std::mem::offset_of!(bpf_array__bindgen_ty_1, __bindgen_anon_1) - 0usize];
+    [
+        "Offset of field: bpf_array__bindgen_ty_1::__bindgen_anon_2",
+    ][::std::mem::offset_of!(bpf_array__bindgen_ty_1, __bindgen_anon_2) - 0usize];
 };
 impl Default for bpf_array__bindgen_ty_1 {
     fn default() -> Self {

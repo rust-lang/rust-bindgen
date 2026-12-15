@@ -1269,6 +1269,16 @@ impl Type {
         }
     }
 
+    /// Get the offset of the given member of this record type, in bits.
+    ///
+    /// Returns `None` if this type has no such member.
+    pub(crate) fn offset_of_field(&self, field_name: &str) -> Option<usize> {
+        let field_name = CString::new(field_name).ok()?;
+        let offset =
+            unsafe { clang_Type_getOffsetOf(self.x, field_name.as_ptr()) };
+        (offset >= 0).then_some(offset as usize)
+    }
+
     /// Get a raw display name for this type.
     pub(crate) fn spelling(&self) -> String {
         let s = unsafe { cxstring_into_string(clang_getTypeSpelling(self.x)) };

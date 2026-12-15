@@ -51,6 +51,9 @@ const _: () = {
     [
         "Offset of field: perf_event_attr::a",
     ][::std::mem::offset_of!(perf_event_attr, a) - 4usize];
+    [
+        "Offset of field: perf_event_attr::__bindgen_anon_1",
+    ][::std::mem::offset_of!(perf_event_attr, __bindgen_anon_1) - 8usize];
 };
 impl Default for perf_event_attr {
     fn default() -> Self {

@@ -71,6 +71,12 @@ const _: () = {
     [
         "Offset of field: foo__bindgen_ty_1::b",
     ][::std::mem::offset_of!(foo__bindgen_ty_1, b) - 0usize];
+    [
+        "Offset of field: foo__bindgen_ty_1::__bindgen_anon_1",
+    ][::std::mem::offset_of!(foo__bindgen_ty_1, __bindgen_anon_1) - 0usize];
+    [
+        "Offset of field: foo__bindgen_ty_1::__bindgen_anon_2",
+    ][::std::mem::offset_of!(foo__bindgen_ty_1, __bindgen_anon_2) - 0usize];
 };
 impl Default for foo__bindgen_ty_1 {
     fn default() -> Self {
@@ -86,6 +92,9 @@ const _: () = {
     ["Size of foo"][::std::mem::size_of::<foo>() - 8usize];
     ["Alignment of foo"][::std::mem::align_of::<foo>() - 4usize];
     ["Offset of field: foo::a"][::std::mem::offset_of!(foo, a) - 0usize];
+    [
+        "Offset of field: foo::__bindgen_anon_1",
+    ][::std::mem::offset_of!(foo, __bindgen_anon_1) - 4usize];
 };
 impl Default for foo {
     fn default() -> Self {

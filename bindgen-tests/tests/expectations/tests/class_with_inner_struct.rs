@@ -71,6 +71,9 @@ const _: () = {
     ["Alignment of A"][::std::mem::align_of::<A>() - 4usize];
     ["Offset of field: A::c"][::std::mem::offset_of!(A, c) - 0usize];
     ["Offset of field: A::named_union"][::std::mem::offset_of!(A, named_union) - 4usize];
+    [
+        "Offset of field: A::__bindgen_anon_1",
+    ][::std::mem::offset_of!(A, __bindgen_anon_1) - 8usize];
 };
 impl Default for A {
     fn default() -> Self {
@@ -193,6 +196,9 @@ const _: () = {
     [
         "Offset of field: C__bindgen_ty_1::mFunc",
     ][::std::mem::offset_of!(C__bindgen_ty_1, mFunc) - 0usize];
+    [
+        "Offset of field: C__bindgen_ty_1::__bindgen_anon_1",
+    ][::std::mem::offset_of!(C__bindgen_ty_1, __bindgen_anon_1) - 0usize];
 };
 impl Default for C__bindgen_ty_1 {
     fn default() -> Self {
@@ -223,6 +229,9 @@ const _: () = {
     ["Size of C"][::std::mem::size_of::<C>() - 20usize];
     ["Alignment of C"][::std::mem::align_of::<C>() - 4usize];
     ["Offset of field: C::d"][::std::mem::offset_of!(C, d) - 0usize];
+    [
+        "Offset of field: C::__bindgen_anon_1",
+    ][::std::mem::offset_of!(C, __bindgen_anon_1) - 4usize];
 };
 impl Default for C {
     fn default() -> Self {
