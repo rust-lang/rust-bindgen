@@ -2965,6 +2965,7 @@ impl CodeGenerator for CompInfo {
                 self.fields(),
                 item,
                 self.kind(),
+                packed,
             );
 
             let prefix = ctx.trait_prefix();
