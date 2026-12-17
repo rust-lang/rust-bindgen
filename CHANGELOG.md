@@ -251,6 +251,7 @@
 ## Removed
 ## Fixed
 
+- Fixed a panic with `--represent-cxx-operators` when an operator such as `operator()` or `operator+` is not renamed by a `ParseCallbacks::generated_name_override` callback. Operators now get valid names such as `operator_call` and `operator_add` (#3482).
 - Fixed a panic when generating bindings for Objective-C methods that declare C-style parameters (#3488).
 - Fixed a panic when an Objective-C method returns `Class`. The `Class` type is now generated as `*mut objc::runtime::Class` instead of an interface named after the enclosing declaration (#3484).
 - Fixed a stack overflow when generating bindings for nested alias template instantiations such as `U<U<int>>` (#3478).

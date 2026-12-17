@@ -717,6 +717,103 @@ impl FunctionSig {
     }
 }
 
+/// Returns a valid Rust identifier for the name of a C++ operator function, or
+/// `None` if `name` is not an operator or is already a valid identifier.
+///
+/// Operators get a name based on the `std::ops` or `std::cmp` method of the
+/// same meaning where there is one, prefixed with `operator_`: `operator+`
+/// becomes `operator_add`, `operator+=` becomes `operator_add_assign` and
+/// `operator==` becomes `operator_eq`. `operands` gives the number of operands
+/// (the object of a member operator included), which tells unary `-` (`neg`)
+/// from binary `-` (`sub`) and prefix `++` (`inc`) from postfix `++`
+/// (`post_inc`); `operands` is only called for those operators.
+/// Overloads that end up with the same name get a numeric suffix later, like
+/// any other overloaded function.
+fn operator_rust_name(
+    name: &str,
+    operands: impl FnOnce() -> u32,
+) -> Option<String> {
+    if clang::is_valid_identifier(name) {
+        return None;
+    }
+    let op = name.strip_prefix("operator")?.trim();
+    let word = match op {
+        "+" | "-" | "*" | "&" | "++" | "--" => match (op, operands()) {
+            ("+", 1) => "pos",
+            ("+", _) => "add",
+            ("-", 1) => "neg",
+            ("-", _) => "sub",
+            ("*", 1) => "deref",
+            ("*", _) => "mul",
+            ("&", 1) => "addr_of",
+            ("&", _) => "bitand",
+            ("++", 2) => "post_inc",
+            ("++", _) => "inc",
+            ("--", 2) => "post_dec",
+            (_, _) => "dec",
+        },
+        "/" => "div",
+        "%" => "rem",
+        "^" => "bitxor",
+        "|" => "bitor",
+        "~" => "bitnot",
+        "!" => "not",
+        "=" => "assign",
+        "+=" => "add_assign",
+        "-=" => "sub_assign",
+        "*=" => "mul_assign",
+        "/=" => "div_assign",
+        "%=" => "rem_assign",
+        "^=" => "bitxor_assign",
+        "&=" => "bitand_assign",
+        "|=" => "bitor_assign",
+        "<<" => "shl",
+        ">>" => "shr",
+        "<<=" => "shl_assign",
+        ">>=" => "shr_assign",
+        "==" => "eq",
+        "!=" => "ne",
+        "<" => "lt",
+        ">" => "gt",
+        "<=" => "le",
+        ">=" => "ge",
+        "<=>" => "cmp",
+        "&&" => "and",
+        "||" => "or",
+        "," => "comma",
+        "->" => "arrow",
+        "->*" => "arrow_star",
+        "()" => "call",
+        "[]" => "index",
+        "new" => "new",
+        "new[]" => "new_array",
+        "delete" => "delete",
+        "delete[]" => "delete_array",
+        "co_await" => "co_await",
+        _ => {
+            // User-defined literals (`operator""_km`) and anything not
+            // listed above: keep the letters, digits and underscores and
+            // turn every other run of characters into one `_`.
+            let (mut ident, rest) = match op.strip_prefix("\"\"") {
+                Some(suffix) => (
+                    "operator_literal_".to_owned(),
+                    suffix.trim_start().trim_start_matches('_'),
+                ),
+                None => ("operator_".to_owned(), op),
+            };
+            for c in rest.chars() {
+                if c.is_alphanumeric() || c == '_' {
+                    ident.push(c);
+                } else if !ident.ends_with('_') {
+                    ident.push('_');
+                }
+            }
+            return Some(ident.trim_end_matches('_').to_owned());
+        }
+    };
+    Some(format!("operator_{word}"))
+}
+
 impl ClangSubItemParser for Function {
     fn parse(
         cursor: clang::Cursor,
@@ -795,6 +892,14 @@ impl ClangSubItemParser for Function {
                 kind: ItemKind::Function,
             })
         }) {
+            name = nm;
+        } else if let Some(nm) = operator_rust_name(&name, || {
+            // The object a member operator is called on is an operand too.
+            let this = u32::from(matches!(kind, FunctionKind::Method(..)));
+            cursor.num_args().map_or(0, |args| args + this)
+        }) {
+            // C++ operators (only kept with `--represent-cxx-operators`) are
+            // spelled like `operator()`, which is not a valid Rust identifier.
             name = nm;
         }
         assert!(!name.is_empty(), "Empty function name.");

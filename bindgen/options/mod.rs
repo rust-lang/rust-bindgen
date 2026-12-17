@@ -192,16 +192,15 @@ options! {
         },
         as_args: "--use-distinct-char16-t",
     },
-    /// Whether we should output C++ overloaded operators. By itself,
-    /// this option is not sufficient to produce valid output, because
-    /// such operators will have names that are not acceptable Rust
-    /// names (for example `operator=`). If you use this option, you'll also
-    /// have to rename the resulting functions - for example by using
-    /// [`ParseCallbacks::generated_name_override`].
+    /// Whether we should output C++ overloaded operators. Operator names
+    /// such as `operator=` are not valid Rust names, so they are turned
+    /// into names like `operator_assign`, `operator_add`, `operator_eq` or
+    /// `operator_call`. To pick other names, rename the functions with
+    /// [`ParseCallbacks::generated_name_override`], which is called with
+    /// the original C++ name.
     represent_cxx_operators: bool {
         methods: {
             /// If this is true, output existence of C++ overloaded operators.
-            /// At present, only operator= is noted.
             /// Disabled by default.
             pub fn represent_cxx_operators(mut self, doit: bool) -> Builder {
                 self.options.represent_cxx_operators = doit;
