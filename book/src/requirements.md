@@ -19,7 +19,7 @@ winget install LLVM.LLVM
 ```
 
 Alternatively, you can download and install the official pre-built binary from
-[LLVM download page](http://releases.llvm.org/download.html).
+[LLVM releases page](https://github.com/llvm/llvm-project/releases).
 
 You will also need to set `LIBCLANG_PATH` as an [environment
 variable](https://www.techjunkie.com/environment-variables-windows-10/) pointing
