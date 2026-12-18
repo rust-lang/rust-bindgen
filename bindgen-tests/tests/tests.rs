@@ -617,6 +617,17 @@ fn test_no_header_provided() {
 }
 
 #[test]
+fn test_macro_line_continuation() {
+    let actual = builder()
+        .header_contents("test.h", "#define FLAGS (1 \\\r\n| 2 \\\n)\n")
+        .generate()
+        .unwrap()
+        .to_string();
+
+    assert_eq!(format_code(actual).unwrap(), "pub const FLAGS: u32 = 3;\n");
+}
+
+#[test]
 fn test_macro_fallback_non_system_dir() {
     let actual = builder()
         .header(concat!(

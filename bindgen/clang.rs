@@ -1092,10 +1092,15 @@ impl ClangToken {
             }
         };
 
-        Some(token::Token {
-            kind,
-            raw: self.spelling().to_vec().into_boxed_slice(),
-        })
+        let mut spelling = self.spelling();
+        while let Some(rest) = spelling
+            .strip_prefix(b"\\\n")
+            .or_else(|| spelling.strip_prefix(b"\\\r\n"))
+        {
+            spelling = rest;
+        }
+
+        Some((kind, spelling).into())
     }
 }
 
