@@ -52,6 +52,10 @@ static inline _Bool takes_bool(_Bool arg) {
     return arg;
 }
 
+static inline int takes_const_void(const void *const arg) {
+    return arg != 0;
+}
+
 enum foo {
     BAR = 0x0,
 };

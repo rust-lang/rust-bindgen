@@ -230,21 +230,31 @@ impl<'a> CSerialize<'a> for Type {
         stack: &mut Vec<String>,
         writer: &mut W,
     ) -> Result<(), CodegenError> {
-        match self.kind() {
+        // Type references can repeat the qualifier on the type they resolve to.
+        let mut item = item;
+        let mut ty = self;
+        let mut is_const = ty.is_const();
+        while let TypeKind::ResolvedTypeRef(type_id) = ty.kind() {
+            item = ctx.resolve_item(*type_id);
+            ty = item.expect_type();
+            is_const |= ty.is_const();
+        }
+
+        match ty.kind() {
             TypeKind::Void => {
-                if self.is_const() {
+                if is_const {
                     write!(writer, "const ")?;
                 }
                 write!(writer, "void")?;
             }
             TypeKind::NullPtr => {
-                if self.is_const() {
+                if is_const {
                     write!(writer, "const ")?;
                 }
                 write!(writer, "nullptr_t")?;
             }
             TypeKind::Int(int_kind) => {
-                if self.is_const() {
+                if is_const {
                     write!(writer, "const ")?;
                 }
                 match int_kind {
@@ -276,7 +286,7 @@ impl<'a> CSerialize<'a> for Type {
                 }
             }
             TypeKind::Float(float_kind) => {
-                if self.is_const() {
+                if is_const {
                     write!(writer, "const ")?;
                 }
                 match float_kind {
@@ -288,7 +298,7 @@ impl<'a> CSerialize<'a> for Type {
                 }
             }
             TypeKind::Complex(float_kind) => {
-                if self.is_const() {
+                if is_const {
                     write!(writer, "const ")?;
                 }
                 match float_kind {
@@ -302,8 +312,8 @@ impl<'a> CSerialize<'a> for Type {
                 }
             }
             TypeKind::Alias(type_id) => {
-                if let Some(name) = self.name() {
-                    if self.is_const() {
+                if let Some(name) = ty.name() {
+                    if is_const {
                         write!(writer, "const {name}")?;
                     } else {
                         write!(writer, "{name}")?;
@@ -317,7 +327,7 @@ impl<'a> CSerialize<'a> for Type {
                 write!(writer, " [{length}]")?;
             }
             TypeKind::Function(signature) => {
-                if self.is_const() {
+                if is_const {
                     stack.push("const ".to_string());
                 }
 
@@ -355,14 +365,8 @@ impl<'a> CSerialize<'a> for Type {
                     write!(writer, ")")?;
                 }
             }
-            TypeKind::ResolvedTypeRef(type_id) => {
-                if self.is_const() {
-                    write!(writer, "const ")?;
-                }
-                type_id.serialize(ctx, (), stack, writer)?;
-            }
             TypeKind::Pointer(type_id) => {
-                if self.is_const() {
+                if is_const {
                     stack.push("*const ".to_owned());
                 } else {
                     stack.push("*".to_owned());
@@ -370,7 +374,7 @@ impl<'a> CSerialize<'a> for Type {
                 type_id.serialize(ctx, (), stack, writer)?;
             }
             TypeKind::Comp(comp_info) => {
-                if self.is_const() {
+                if is_const {
                     write!(writer, "const ")?;
                 }
 
@@ -382,7 +386,7 @@ impl<'a> CSerialize<'a> for Type {
                 }
             }
             TypeKind::Enum(_enum_ty) => {
-                if self.is_const() {
+                if is_const {
                     write!(writer, "const ")?;
                 }
 

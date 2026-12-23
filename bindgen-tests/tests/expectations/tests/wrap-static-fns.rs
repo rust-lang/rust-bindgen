@@ -58,6 +58,10 @@ unsafe extern "C" {
     #[link_name = "takes_bool__extern"]
     pub fn takes_bool(arg: bool) -> bool;
 }
+unsafe extern "C" {
+    #[link_name = "takes_const_void__extern"]
+    pub fn takes_const_void(arg: *const ::std::os::raw::c_void) -> ::std::os::raw::c_int;
+}
 pub const foo_BAR: foo = 0;
 pub type foo = ::std::os::raw::c_uint;
 unsafe extern "C" {
