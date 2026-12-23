@@ -54,6 +54,20 @@ unsafe extern "C" {
         arg: *const *const ::std::os::raw::c_int,
     ) -> ::std::os::raw::c_int;
 }
+unsafe extern "C" {
+    #[link_name = "takes_bool__extern"]
+    pub fn takes_bool(arg: bool) -> bool;
+}
+unsafe extern "C" {
+    #[link_name = "takes_const_void__extern"]
+    pub fn takes_const_void(arg: *const ::std::os::raw::c_void) -> ::std::os::raw::c_int;
+}
+unsafe extern "C" {
+    #[link_name = "takes_array_ptr__extern"]
+    pub fn takes_array_ptr(
+        arg: *mut [::std::os::raw::c_int; 4usize],
+    ) -> *mut [::std::os::raw::c_int; 4usize];
+}
 pub const foo_BAR: foo = 0;
 pub type foo = ::std::os::raw::c_uint;
 unsafe extern "C" {

@@ -5405,7 +5405,7 @@ pub(crate) fn codegen(
 
 pub(crate) mod utils {
     use super::helpers::BITFIELD_UNIT;
-    use super::serialize::CSerialize;
+    use super::serialize::{wrapper_is_cpp, CSerialize};
     use super::{error, CodegenError, CodegenResult, ToRustTyOrOpaque};
     use crate::callbacks::DiscoveredItemId;
     use crate::ir::context::BindgenContext;
@@ -5413,7 +5413,6 @@ pub(crate) mod utils {
     use crate::ir::function::{Abi, ClangAbi, FunctionSig};
     use crate::ir::item::{Item, ItemCanonicalPath};
     use crate::ir::ty::TypeKind;
-    use crate::{args_are_cpp, file_is_cpp};
     use std::borrow::Cow;
     use std::io::Write;
     use std::mem;
@@ -5439,12 +5438,7 @@ pub(crate) mod utils {
             std::fs::create_dir_all(dir)?;
         }
 
-        let is_cpp = args_are_cpp(&context.options().clang_args) ||
-            context
-                .options()
-                .input_headers
-                .iter()
-                .any(|h| file_is_cpp(h));
+        let is_cpp = wrapper_is_cpp(context);
 
         let source_path = path.with_extension(if is_cpp { "cpp" } else { "c" });
 
