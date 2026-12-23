@@ -189,8 +189,19 @@ impl<'a> StructLayoutTracker<'a> {
 
         // Bitfield units are always byte-aligned, so packed(N) can't move them into place like it
         // does for regular fields.
-        let padding_layout = if (self.is_packed && !is_bitfield) || is_union {
+        let padding_layout = if is_union {
             None
+        } else if self.is_packed && !is_bitfield {
+            // Keep gaps such as those left by zero-width bitfields when
+            // repr(packed(N)) would align the field to an earlier offset.
+            let pack = self.known_type_layout.map_or(1, |layout| layout.align);
+            let align = cmp::min(pack, field_layout.align);
+            let implicit_offset =
+                align_to(self.latest_offset - padding_bytes, align);
+            (field_offset.is_some() &&
+                self.latest_offset > implicit_offset &&
+                self.latest_offset == align_to(self.latest_offset, align))
+            .then_some(Layout::new(padding_bytes, 1))
         } else {
             let force_padding = self.ctx.options().force_explicit_padding;
 
