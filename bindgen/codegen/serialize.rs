@@ -9,8 +9,15 @@ use crate::ir::item::Item;
 use crate::ir::item::ItemCanonicalName;
 use crate::ir::item_kind::ItemKind;
 use crate::ir::ty::{FloatKind, Type, TypeKind};
+use crate::{args_are_cpp, file_is_cpp};
 
 use super::{CodegenError, WrapAsVariadic};
+
+pub(super) fn wrapper_is_cpp(ctx: &BindgenContext) -> bool {
+    let options = ctx.options();
+    args_are_cpp(&options.clang_args) ||
+        options.input_headers.iter().any(|h| file_is_cpp(h))
+}
 
 fn get_loc(item: &Item) -> String {
     item.location()
@@ -241,7 +248,11 @@ impl<'a> CSerialize<'a> for Type {
                     write!(writer, "const ")?;
                 }
                 match int_kind {
-                    IntKind::Bool => write!(writer, "bool")?,
+                    IntKind::Bool => {
+                        let name =
+                            if wrapper_is_cpp(ctx) { "bool" } else { "_Bool" };
+                        write!(writer, "{name}")?;
+                    }
                     IntKind::SChar => write!(writer, "signed char")?,
                     IntKind::UChar => write!(writer, "unsigned char")?,
                     IntKind::WChar => write!(writer, "wchar_t")?,

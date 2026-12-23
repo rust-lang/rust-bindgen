@@ -48,6 +48,10 @@ static inline int takes_qualified(const int *const *arg) {
     return **arg;
 }
 
+static inline _Bool takes_bool(_Bool arg) {
+    return arg;
+}
+
 enum foo {
     BAR = 0x0,
 };
