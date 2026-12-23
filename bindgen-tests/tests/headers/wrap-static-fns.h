@@ -56,6 +56,10 @@ static inline int takes_const_void(const void *const arg) {
     return arg != 0;
 }
 
+static inline int (*takes_array_ptr(int (*arg)[4]))[4] {
+    return arg;
+}
+
 enum foo {
     BAR = 0x0,
 };

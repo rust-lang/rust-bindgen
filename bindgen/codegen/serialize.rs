@@ -123,40 +123,34 @@ impl<'a> CSerialize<'a> for Function {
         // The name used for the wrapper self.
         let wrap_name = format!("{name}{}", ctx.wrap_static_fns_suffix());
 
-        // The function's return type
-        let (ret_item, ret_ty) = {
-            let type_id = signature.return_type();
-            let ret_item = ctx.resolve_item(type_id);
-            let ret_ty = ret_item.expect_type();
+        let ret_item = ctx.resolve_item(signature.return_type());
+        let ret_ty = ret_item.expect_type();
 
-            // Write `ret_ty`.
-            ret_ty.serialize(ctx, ret_item, stack, writer)?;
-
-            (ret_item, ret_ty)
-        };
+        let mut declarator = format!("{wrap_name}(").into_bytes();
+        serialize_args(&args, ctx, &mut declarator)?;
+        if wrap_as_variadic.is_some() {
+            write!(declarator, ", ...")?;
+        }
+        write!(declarator, ")")?;
+        stack.push(String::from_utf8(declarator).unwrap());
+        ret_ty.serialize(ctx, ret_item, stack, writer)?;
 
         const INDENT: &str = "    ";
 
-        // Write `wrap_name(args`.
-        write!(writer, " {wrap_name}(")?;
-        serialize_args(&args, ctx, writer)?;
-
         if wrap_as_variadic.is_none() {
-            // Write `) { name(` if the function returns void and `) { return name(` if it does not.
             if ret_ty.is_void() {
-                write!(writer, ") {{ {name}(")?;
+                write!(writer, " {{ {name}(")?;
             } else {
-                write!(writer, ") {{ return {name}(")?;
+                write!(writer, " {{ return {name}(")?;
             }
         } else {
-            // Write `, ...) {`
-            writeln!(writer, ", ...) {{")?;
+            writeln!(writer, " {{")?;
 
-            // Declare the return type `RET_TY ret;` if their is a need to do so
             if !ret_ty.is_void() {
                 write!(writer, "{INDENT}")?;
+                stack.push("ret".to_owned());
                 ret_ty.serialize(ctx, ret_item, stack, writer)?;
-                writeln!(writer, " ret;")?;
+                writeln!(writer, ";")?;
             }
 
             // Setup va_list
@@ -323,47 +317,51 @@ impl<'a> CSerialize<'a> for Type {
                 }
             }
             TypeKind::Array(type_id, length) => {
+                // A pointer must bind before the array suffix.
+                let needs_parens =
+                    stack.last().is_some_and(|part| part.starts_with('*'));
+                let declarator: String = stack.drain(..).rev().collect();
+                let declarator = if needs_parens {
+                    format!("({declarator}) [{length}]")
+                } else if declarator.is_empty() {
+                    format!("[{length}]")
+                } else {
+                    format!("{declarator} [{length}]")
+                };
+                stack.push(declarator);
                 type_id.serialize(ctx, (), stack, writer)?;
-                write!(writer, " [{length}]")?;
             }
             TypeKind::Function(signature) => {
                 if is_const {
                     stack.push("const ".to_string());
                 }
 
-                signature.return_type().serialize(
-                    ctx,
-                    (),
-                    &mut vec![],
-                    writer,
-                )?;
-
-                write!(writer, " (")?;
-                while let Some(item) = stack.pop() {
-                    write!(writer, "{item}")?;
+                let mut declarator = Vec::new();
+                write!(declarator, "(")?;
+                while let Some(part) = stack.pop() {
+                    write!(declarator, "{part}")?;
                 }
-                write!(writer, ")")?;
+                write!(declarator, ") (")?;
 
                 let args = signature.argument_types();
                 if args.is_empty() {
-                    write!(writer, " (void)")?;
+                    write!(declarator, "void")?;
                 } else {
-                    write!(writer, " (")?;
                     serialize_sep(
                         ", ",
                         args.iter(),
                         ctx,
-                        writer,
+                        &mut declarator,
                         |(name, type_id), ctx, buf| {
-                            let mut stack = vec![];
-                            if let Some(name) = name {
-                                stack.push(name.clone());
-                            }
+                            let mut stack: Vec<_> =
+                                name.iter().cloned().collect();
                             type_id.serialize(ctx, (), &mut stack, buf)
                         },
                     )?;
-                    write!(writer, ")")?;
                 }
+                write!(declarator, ")")?;
+                stack.push(String::from_utf8(declarator).unwrap());
+                signature.return_type().serialize(ctx, (), stack, writer)?;
             }
             TypeKind::Pointer(type_id) => {
                 if is_const {
