@@ -418,8 +418,20 @@ impl FunctionSig {
         use clang_sys::*;
         debug!("FunctionSig::from_ty {ty:?} {cursor:?}");
 
+        // A returned function pointer can share the enclosing signature's
+        // cursor, whose parameters and attributes belong to that signature.
+        let cursor_ty = cursor.cur_type().canonical_type();
+        let cursor_pointee = cursor_ty.pointee_type();
+        let cursor_sig_ty = cursor_pointee.unwrap_or(cursor_ty);
+        let nested = cursor_sig_ty.ret_type().is_some() &&
+            cursor_sig_ty != ty.canonical_type();
+
         // Skip function templates
-        let kind = cursor.kind();
+        let kind = if nested {
+            CXCursor_NoDeclFound
+        } else {
+            cursor.kind()
+        };
         if kind == CXCursor_FunctionTemplate {
             return Err(ParseError::Continue);
         }
@@ -431,7 +443,10 @@ impl FunctionSig {
             spelling.starts_with("operator") &&
                 !clang::is_valid_identifier(spelling)
         };
-        if is_operator(&spelling) && !ctx.options().represent_cxx_operators {
+        if !nested &&
+            is_operator(&spelling) &&
+            !ctx.options().represent_cxx_operators
+        {
             return Err(ParseError::Continue);
         }
 
@@ -451,6 +466,12 @@ impl FunctionSig {
         };
 
         let mut args = match kind {
+            _ if nested => ty
+                .args()
+                .unwrap_or_default()
+                .into_iter()
+                .map(|arg| (None, Item::from_ty_or_ref(arg, cursor, None, ctx)))
+                .collect(),
             CXCursor_FunctionDecl |
             CXCursor_Constructor |
             CXCursor_CXXMethod |
@@ -487,7 +508,7 @@ impl FunctionSig {
         };
 
         let (must_use, mut is_divergent) =
-            if ctx.options().enable_function_attribute_detection {
+            if !nested && ctx.options().enable_function_attribute_detection {
                 let [must_use, no_return, no_return_cpp] = cursor.has_attrs(&[
                     Attribute::MUST_USE,
                     Attribute::NO_RETURN,
@@ -589,7 +610,7 @@ impl FunctionSig {
         // Clang plays with us at "find the calling convention", see #549 and
         // co. This seems to be a better fix than that commit.
         let mut call_conv = ty.call_conv();
-        if let Some(ty) = cursor.cur_type().canonical_type().pointee_type() {
+        if let Some(ty) = cursor_pointee.filter(|_| !nested) {
             let cursor_call_conv = ty.call_conv();
             if cursor_call_conv != CXCallingConv_Invalid {
                 call_conv = cursor_call_conv;
