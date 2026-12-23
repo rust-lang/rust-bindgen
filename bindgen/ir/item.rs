@@ -1642,6 +1642,20 @@ impl Item {
             return Ok(ty);
         }
 
+        // Resolve the named type before registering this declaration for
+        // recursion detection, since both types share the same declaration.
+        if ty.kind() == CXType_Elaborated && ty.is_const() {
+            let named = ty.named();
+            if !named.is_const() {
+                let inner = Item::from_ty(&named, location, parent_id, ctx)?;
+                // A type that is still being parsed has no item to wrap yet.
+                if ctx.resolve_item_fallible(inner).is_none() {
+                    return Ok(inner);
+                }
+                return Ok(ctx.build_ty_wrapper(id, inner, parent_id, ty));
+            }
+        }
+
         // First, check we're not recursing. Instantiations of an alias
         // template share the template's declaration, so `U<int>` inside
         // `U<U<int>>` would be mistaken for the outer type. Alias templates
