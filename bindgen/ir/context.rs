@@ -1206,10 +1206,11 @@ If you encounter an error missing from this list, please file an issue or a PR!"
         self.compute_has_destructor();
         self.find_used_template_parameters();
         self.compute_enum_typedef_combos();
-        self.compute_cannot_derive_debug();
-        self.compute_cannot_derive_default();
+        // Other derives on packed types depend on Copy.
         self.compute_cannot_derive_copy();
         self.compute_has_type_param_in_array();
+        self.compute_cannot_derive_debug();
+        self.compute_cannot_derive_default();
         self.compute_has_float();
         self.compute_cannot_derive_hash();
         self.compute_cannot_derive_partialord_partialeq_or_eq();

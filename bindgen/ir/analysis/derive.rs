@@ -6,7 +6,7 @@ use super::{generate_dependencies, ConstrainResult, MonotoneFramework};
 use crate::ir::analysis::has_vtable::HasVtable;
 use crate::ir::comp::CompKind;
 use crate::ir::context::{BindgenContext, ItemId};
-use crate::ir::derive::CanDerive;
+use crate::ir::derive::{CanDerive, CanDeriveCopy};
 use crate::ir::function::FunctionSig;
 use crate::ir::item::{IsOpaque, Item};
 use crate::ir::layout::Layout;
@@ -276,6 +276,16 @@ impl CannotDerive<'_> {
                     !info.has_non_type_template_params(),
                     "The early ty.is_opaque check should have handled this case"
                 );
+
+                // Codegen suppresses all derives for packed types without
+                // Copy. Propagate that restriction to enclosing types too.
+                if self.derive_trait != DeriveTrait::Copy &&
+                    (!item.can_derive_copy(self.ctx) ||
+                        item.annotations().disallow_copy()) &&
+                    info.is_packed(self.ctx, ty.layout(self.ctx).as_ref())
+                {
+                    return CanDerive::No;
+                }
 
                 if !self.derive_trait.can_derive_compound_forward_decl() &&
                     info.is_forward_declaration()
