@@ -1091,6 +1091,22 @@ impl Type {
                 CXType_Typedef => {
                     let inner = cursor.typedef_type().expect("Not valid Type?");
 
+                    // For builtins such as AArch64's __mfp8, libclang exposes
+                    // only a typedef over an unexposed, declaration-less type.
+                    // Following the variable's TypeRef would resolve back to
+                    // this typedef. Preserve its layout without following it.
+                    if cursor.is_builtin() &&
+                        inner.kind() == CXType_Unexposed &&
+                        inner.declaration().kind() == CXCursor_NoDeclFound &&
+                        inner.canonical_type() == inner &&
+                        layout.is_some()
+                    {
+                        return Ok(ParseResult::New(
+                            Self::new_opaque_from_clang_ty(ty, ctx),
+                            None,
+                        ));
+                    }
+
                     // Some compiler builtins (Objective-C's `id`, `SEL`,
                     // `Class`) can also be redeclared via a same-named
                     // typedef aliasing their underlying representation (see
