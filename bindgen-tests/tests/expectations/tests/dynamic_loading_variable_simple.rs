@@ -5,6 +5,13 @@ pub struct TestLib {
     pub baz: Result<*mut *mut ::std::os::raw::c_int, ::libloading::Error>,
 }
 impl TestLib {
+    /// Loads a dynamic library and resolves its symbols.
+    ///
+    /// # Safety
+    ///
+    /// The library's initialization and termination routines must be safe
+    /// to run. The library must also satisfy the requirements of
+    /// [`Self::from_library`].
     pub unsafe fn new<P>(path: P) -> Result<Self, ::libloading::Error>
     where
         P: AsRef<::std::ffi::OsStr>,
@@ -13,6 +20,13 @@ impl TestLib {
         let library = ::libloading::Library::new(path)?;
         Self::from_library(library)
     }
+    /// Resolves symbols in an existing dynamic library.
+    ///
+    /// # Safety
+    ///
+    /// Each resolved symbol must match its declared type and ABI.
+    /// Pointers obtained from the library must only be used while
+    /// the library is loaded.
     pub unsafe fn from_library<L>(library: L) -> Result<Self, ::libloading::Error>
     where
         L: Into<::libloading::Library>,
