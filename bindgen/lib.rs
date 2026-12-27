@@ -720,6 +720,14 @@ fn rust_to_clang_target(rust_target: &str) -> Box<str> {
         triple[2] = "elf";
     }
 
+    // Rust's sanitizer targets use the GNU ABI. Clang interprets the
+    // sanitizer suffix as an invalid version on the GNU environment.
+    if triple[2] == "linux" &&
+        matches!(triple[3], "gnuasan" | "gnumsan" | "gnutsan")
+    {
+        triple[3] = "gnu";
+    }
+
     // Windows gnullvm
     if triple[3] == "gnullvm" {
         triple[3] = "gnu";
@@ -1414,6 +1422,20 @@ fn test_rust_to_clang_target_espidf() {
         rust_to_clang_target("xtensa-esp32-espidf").as_ref(),
         "xtensa-esp32-elf"
     );
+}
+
+#[test]
+fn test_rust_to_clang_target_linux_sanitizers() {
+    for target in [
+        "x86_64-unknown-linux-gnuasan",
+        "x86_64-unknown-linux-gnumsan",
+        "x86_64-unknown-linux-gnutsan",
+    ] {
+        assert_eq!(
+            rust_to_clang_target(target).as_ref(),
+            "x86_64-unknown-linux-gnu"
+        );
+    }
 }
 
 #[test]
