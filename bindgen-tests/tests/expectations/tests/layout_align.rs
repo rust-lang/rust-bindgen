@@ -299,15 +299,15 @@ impl<T> ::std::fmt::Debug for __IncompleteArrayField<T> {
 #[repr(C)]
 #[derive(Debug)]
 pub struct rte_kni_fifo {
-    ///< Next position to be written
+    /// Next position to be written
     pub write: ::std::os::raw::c_uint,
-    ///< Next position to be read
+    /// Next position to be read
     pub read: ::std::os::raw::c_uint,
-    ///< Circular buffer length
+    /// Circular buffer length
     pub len: ::std::os::raw::c_uint,
-    ///< Pointer size - for 32/64 bit OS
+    /// Pointer size - for 32/64 bit OS
     pub elem_size: ::std::os::raw::c_uint,
-    ///< The buffer contains mbuf pointers
+    /// The buffer contains mbuf pointers
     pub buffer: __IncompleteArrayField<*mut ::std::os::raw::c_void>,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
@@ -343,7 +343,7 @@ impl Default for rte_kni_fifo {
 #[derive(Debug, Default, Copy, Clone)]
 pub struct rte_eth_link {
     pub _bindgen_align: [u64; 0],
-    ///< ETH_SPEED_NUM_
+    /// ETH_SPEED_NUM_
     pub link_speed: u32,
     pub _bitfield_1: __BindgenBitfieldUnit<[u8; 1usize]>,
     pub __bindgen_padding_0: [u8; 3usize],

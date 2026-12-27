@@ -2,26 +2,26 @@
 #[repr(C, packed)]
 #[derive(Copy, Clone)]
 pub struct rte_memseg {
-    ///< Start physical address.
+    /// Start physical address.
     pub phys_addr: u64,
     pub __bindgen_anon_1: rte_memseg__bindgen_ty_1,
-    ///< Length of the segment.
+    /// Length of the segment.
     pub len: usize,
-    ///< The pagesize of underlying memory
+    /// The pagesize of underlying memory
     pub hugepage_sz: u64,
-    ///< NUMA socket ID.
+    /// NUMA socket ID.
     pub socket_id: i32,
-    ///< Number of channels.
+    /// Number of channels.
     pub nchannel: u32,
-    ///< Number of ranks.
+    /// Number of ranks.
     pub nrank: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union rte_memseg__bindgen_ty_1 {
-    ///< Start virtual address.
+    /// Start virtual address.
     pub addr: *mut ::std::os::raw::c_void,
-    ///< Makes sure addr is always 64 bits
+    /// Makes sure addr is always 64 bits
     pub addr_64: u64,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]

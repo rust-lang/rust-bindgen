@@ -38,11 +38,11 @@ pub const IP_MAX_FRAG_NUM: _bindgen_ty_1 = _bindgen_ty_1::IP_MAX_FRAG_NUM;
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 pub enum _bindgen_ty_1 {
-    ///< index of last fragment
+    /// index of last fragment
     IP_LAST_FRAG_IDX = 0,
-    ///< index of first fragment
+    /// index of first fragment
     IP_FIRST_FRAG_IDX = 1,
-    ///< minimum number of fragments
+    /// minimum number of fragments
     IP_MIN_FRAG_NUM = 2,
     IP_MAX_FRAG_NUM = 4,
 }
@@ -50,11 +50,11 @@ pub enum _bindgen_ty_1 {
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct ip_frag {
-    ///< offset into the packet
+    /// offset into the packet
     pub ofs: u16,
-    ///< length of fragment
+    /// length of fragment
     pub len: u16,
-    ///< fragment mbuf
+    /// fragment mbuf
     pub mb: *mut rte_mbuf,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
@@ -78,11 +78,11 @@ impl Default for ip_frag {
 #[repr(C)]
 #[derive(Debug, Default, Copy, Clone)]
 pub struct ip_frag_key {
-    ///< src address, first 8 bytes used for IPv4
+    /// src address, first 8 bytes used for IPv4
     pub src_dst: [u64; 4usize],
-    ///< dst address
+    /// dst address
     pub id: u32,
-    ///< src/dst key length
+    /// src/dst key length
     pub key_len: u32,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
@@ -105,19 +105,19 @@ const _: () = {
 #[repr(align(64))]
 #[derive(Debug, Copy, Clone)]
 pub struct ip_frag_pkt {
-    ///< LRU list
+    /// LRU list
     pub lru: ip_frag_pkt__bindgen_ty_1,
-    ///< fragmentation key
+    /// fragmentation key
     pub key: ip_frag_key,
-    ///< creation timestamp
+    /// creation timestamp
     pub start: u64,
-    ///< expected reassembled size
+    /// expected reassembled size
     pub total_size: u32,
-    ///< size of fragments received
+    /// size of fragments received
     pub frag_size: u32,
-    ///< index of next entry to fill
+    /// index of next entry to fill
     pub last_idx: u32,
-    ///< fragments
+    /// fragments
     pub frags: [ip_frag; 4usize],
 }
 #[repr(C)]
@@ -216,17 +216,17 @@ impl Default for ip_pkt_list {
 #[repr(align(64))]
 #[derive(Debug, Copy, Clone)]
 pub struct ip_frag_tbl_stat {
-    ///< total # of find/insert attempts.
+    /// total # of find/insert attempts.
     pub find_num: u64,
-    ///< # of add ops.
+    /// # of add ops.
     pub add_num: u64,
-    ///< # of del ops.
+    /// # of del ops.
     pub del_num: u64,
-    ///< # of reuse (del/add) ops.
+    /// # of reuse (del/add) ops.
     pub reuse_num: u64,
-    ///< total # of add failures.
+    /// total # of add failures.
     pub fail_total: u64,
-    ///< # of 'no space' add failures.
+    /// # of 'no space' add failures.
     pub fail_nospace: u64,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
@@ -268,27 +268,27 @@ impl Default for ip_frag_tbl_stat {
 #[repr(align(64))]
 #[derive(Debug)]
 pub struct rte_ip_frag_tbl {
-    ///< ttl for table entries.
+    /// ttl for table entries.
     pub max_cycles: u64,
-    ///< hash value mask.
+    /// hash value mask.
     pub entry_mask: u32,
-    ///< max entries allowed.
+    /// max entries allowed.
     pub max_entries: u32,
-    ///< entries in use.
+    /// entries in use.
     pub use_entries: u32,
-    ///< hash assocaitivity.
+    /// hash assocaitivity.
     pub bucket_entries: u32,
-    ///< total size of the table.
+    /// total size of the table.
     pub nb_entries: u32,
-    ///< num of associativity lines.
+    /// num of associativity lines.
     pub nb_buckets: u32,
-    ///< last used entry.
+    /// last used entry.
     pub last: *mut ip_frag_pkt,
-    ///< LRU list for table entries.
+    /// LRU list for table entries.
     pub lru: ip_pkt_list,
-    ///< statistics counters.
+    /// statistics counters.
     pub stat: ip_frag_tbl_stat,
-    ///< hash table.
+    /// hash table.
     pub pkt: __IncompleteArrayField<ip_frag_pkt>,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
@@ -340,7 +340,7 @@ impl Default for rte_ip_frag_tbl {
         }
     }
 }
-///< fragment mbuf
+/// fragment mbuf
 #[repr(C)]
 #[derive(Debug, Default, Copy, Clone)]
 pub struct rte_mbuf {
