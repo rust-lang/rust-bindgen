@@ -346,18 +346,9 @@ impl ClangSubItemParser for Var {
 
                 let is_const = ty.is_const();
 
-                let ty = match Item::from_ty(&ty, cursor, None, ctx) {
-                    Ok(ty) => ty,
-                    Err(e) => {
-                        assert!(
-                            matches!(ty.kind(), CXType_Auto | CXType_Unexposed),
-                            "Couldn't resolve constant type, and it \
-                             wasn't an nondeductible auto type or unexposed \
-                             type: {ty:?}"
-                        );
-                        return Err(e);
-                    }
-                };
+                // Unsupported types such as _Accum can also occur in variable
+                // declarations. Let the parser skip them and continue.
+                let ty = Item::from_ty(&ty, cursor, None, ctx)?;
 
                 // Note: Ty might not be totally resolved yet, see
                 // tests/headers/inner_const.hpp
