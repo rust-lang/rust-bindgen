@@ -6,9 +6,9 @@ impl B {
     pub const VAR_B: B = B(1);
     /// Document field with preceding exclamation
     pub const VAR_C: B = B(2);
-    ///< Document field with following star
+    /// Document field with following star
     pub const VAR_D: B = B(3);
-    ///< Document field with following exclamation
+    /// Document field with following exclamation
     pub const VAR_E: B = B(4);
     /** Document field with preceding star, with a loong long multiline
  comment.

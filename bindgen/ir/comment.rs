@@ -37,23 +37,45 @@ fn kind(comment: &str) -> Option<Kind> {
 fn preprocess_single_lines(comment: &str) -> String {
     debug_assert!(comment.starts_with("//"), "comment is not single line");
 
+    // Clang can append a block comment whose body contains literal slashes.
+    let mut seen_block = false;
     let lines: Vec<_> = comment
         .lines()
-        .map(|l| l.trim().trim_start_matches('/'))
+        .map(|line| {
+            let line = line.trim();
+            seen_block |= line.starts_with("/*");
+            if seen_block {
+                return line.trim_start_matches('/');
+            }
+            line.strip_prefix("///<")
+                .or_else(|| line.strip_prefix("//!<"))
+                .unwrap_or_else(|| line.trim_start_matches('/'))
+        })
         .collect();
     lines.join("\n")
 }
 
 fn preprocess_multi_line(comment: &str) -> String {
-    let comment = comment
-        .trim_start_matches('/')
-        .trim_end_matches('/')
-        .trim_end_matches('*');
+    let comment = comment.trim_end_matches('/').trim_end_matches('*');
 
     // Strip any potential `*` characters preceding each line.
     let mut lines: Vec<_> = comment
         .lines()
-        .map(|line| line.trim().trim_start_matches('*').trim_start_matches('!'))
+        .enumerate()
+        .map(|(i, line)| {
+            let mut line = line.trim();
+            if i == 0 {
+                // Doxygen's trailing marker belongs to the opener only.
+                if let Some(body) = line
+                    .strip_prefix("/**<")
+                    .or_else(|| line.strip_prefix("/*!<"))
+                {
+                    return body;
+                }
+                line = line.trim_start_matches('/');
+            }
+            line.trim_start_matches('*').trim_start_matches('!')
+        })
         .skip_while(|line| line.trim().is_empty()) // Skip the first empty lines.
         .collect();
 
@@ -81,6 +103,24 @@ mod test {
         assert_eq!(preprocess("/// hello"), " hello");
         assert_eq!(preprocess("// hello"), " hello");
         assert_eq!(preprocess("//    hello"), "    hello");
+    }
+
+    #[test]
+    fn removes_trailing_doc_markers() {
+        assert_eq!(preprocess("///< first\n//!< second"), " first\n second");
+        assert_eq!(preprocess("/**< field */"), " field");
+        assert_eq!(preprocess("/*!<\n * field\n */"), " field");
+    }
+
+    #[test]
+    fn keeps_angle_brackets_in_doc_text() {
+        assert_eq!(preprocess("///< <tag>"), " <tag>");
+        assert_eq!(preprocess("/**<<tag> */"), "<tag>");
+        assert_eq!(preprocess("/// <tag>"), " <tag>");
+        assert_eq!(preprocess("/** text\n *<tag>\n */"), " text\n<tag>");
+
+        let mixed = "/// Intro\n/** Example:\n    ///< sample\n */";
+        assert!(preprocess(mixed).contains("< sample"));
     }
 
     #[test]
