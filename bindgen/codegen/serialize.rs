@@ -2,19 +2,141 @@ use std::io::Write;
 
 use crate::callbacks::IntKind;
 
-use crate::ir::comp::CompKind;
+use crate::ir::comp::{CompKind, Field, FieldMethods};
 use crate::ir::context::{BindgenContext, TypeId};
 use crate::ir::function::{Function, FunctionKind};
 use crate::ir::item::Item;
 use crate::ir::item::ItemCanonicalName;
 use crate::ir::item_kind::ItemKind;
 use crate::ir::ty::{FloatKind, Type, TypeKind};
+use crate::HashSet;
 
 use super::{CodegenError, WrapAsVariadic};
 
 fn get_loc(item: &Item) -> String {
     item.location()
         .map_or_else(|| "unknown".to_owned(), |x| x.to_string())
+}
+
+fn collect_anon_records(
+    ctx: &BindgenContext,
+    type_id: TypeId,
+    seen: &mut HashSet<TypeId>,
+    records: &mut Vec<TypeId>,
+) {
+    if !seen.insert(type_id) {
+        return;
+    }
+
+    let item = ctx.resolve_item(type_id);
+    let ty = item.expect_type();
+
+    match ty.kind() {
+        TypeKind::Comp(comp) if ty.name().is_none() => {
+            for field in comp.fields() {
+                match field {
+                    Field::DataMember(data) => {
+                        collect_anon_records(ctx, data.ty(), seen, records);
+                    }
+                    Field::Bitfields(unit) => {
+                        for bitfield in unit.bitfields() {
+                            collect_anon_records(
+                                ctx,
+                                bitfield.ty(),
+                                seen,
+                                records,
+                            );
+                        }
+                    }
+                }
+            }
+            records.push(type_id);
+        }
+        TypeKind::Pointer(inner) |
+        TypeKind::Array(inner, _) |
+        TypeKind::ResolvedTypeRef(inner) => {
+            collect_anon_records(ctx, *inner, seen, records);
+        }
+        TypeKind::Alias(inner) if ty.name().is_none() => {
+            collect_anon_records(ctx, *inner, seen, records);
+        }
+        TypeKind::Function(signature) => {
+            collect_anon_records(ctx, signature.return_type(), seen, records);
+            for (_, type_id) in signature.argument_types() {
+                collect_anon_records(ctx, *type_id, seen, records);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn serialize_anon_record<W: Write>(
+    ctx: &BindgenContext,
+    type_id: TypeId,
+    writer: &mut W,
+) -> Result<(), CodegenError> {
+    let item = ctx.resolve_item(type_id);
+    let ty = item.expect_type();
+    let TypeKind::Comp(comp) = ty.kind() else {
+        return Ok(());
+    };
+    let name = item.canonical_name(ctx);
+    let layout = ty.layout(ctx);
+    let packed = comp.is_packed(ctx, layout.as_ref());
+    let packed = if packed {
+        " __attribute__((packed))"
+    } else {
+        ""
+    };
+
+    match comp.kind() {
+        CompKind::Struct => write!(writer, "struct{packed} {name} {{")?,
+        CompKind::Union => write!(writer, "union{packed} {name} {{")?,
+    }
+
+    for (idx, field) in comp.fields().iter().enumerate() {
+        match field {
+            Field::DataMember(data) => {
+                let field_name = data.name().map_or_else(
+                    || format!("_bindgen_field_{idx}"),
+                    |n| n.to_owned(),
+                );
+                write!(writer, " ")?;
+                data.ty()
+                    .serialize(ctx, (), &mut vec![field_name], writer)?;
+                write!(writer, ";")?;
+            }
+            Field::Bitfields(unit) => {
+                for bitfield in unit.bitfields() {
+                    let mut stack = Vec::new();
+                    if let Some(name) = bitfield.name() {
+                        stack.push(name.to_owned());
+                    }
+                    write!(writer, " ")?;
+                    bitfield.ty().serialize(ctx, (), &mut stack, writer)?;
+                    write!(writer, " : {};", bitfield.width())?;
+                }
+            }
+        }
+    }
+
+    writeln!(writer, " }};")?;
+    Ok(())
+}
+
+// The wrapper's tag and the original anonymous record are distinct C types,
+// so call the original through a union of function pointers.
+fn write_wrap_union<W: Write>(
+    name: &str,
+    wrap_name: &str,
+    writer: &mut W,
+) -> Result<(), CodegenError> {
+    const INDENT: &str = "    ";
+    writeln!(writer, "{INDENT}union {{")?;
+    writeln!(writer, "{INDENT}{INDENT}__typeof__({name}) *orig;")?;
+    writeln!(writer, "{INDENT}{INDENT}__typeof__({wrap_name}) *wrap;")?;
+    writeln!(writer, "{INDENT}}} __bindgen_wrap;")?;
+    Ok(())
 }
 
 pub(super) trait CSerialize<'a> {
@@ -116,6 +238,29 @@ impl<'a> CSerialize<'a> for Function {
         // The name used for the wrapper self.
         let wrap_name = format!("{name}{}", ctx.wrap_static_fns_suffix());
 
+        let mut anon_records = Vec::new();
+        {
+            let mut seen = HashSet::default();
+            collect_anon_records(
+                ctx,
+                signature.return_type(),
+                &mut seen,
+                &mut anon_records,
+            );
+            for (_, type_id) in &args {
+                collect_anon_records(
+                    ctx,
+                    *type_id,
+                    &mut seen,
+                    &mut anon_records,
+                );
+            }
+        }
+        let has_anon_records = !anon_records.is_empty();
+        for type_id in anon_records {
+            serialize_anon_record(ctx, type_id, writer)?;
+        }
+
         // The function's return type
         let (ret_item, ret_ty) = {
             let type_id = signature.return_type();
@@ -135,8 +280,17 @@ impl<'a> CSerialize<'a> for Function {
         serialize_args(&args, ctx, writer)?;
 
         if wrap_as_variadic.is_none() {
-            // Write `) { name(` if the function returns void and `) { return name(` if it does not.
-            if ret_ty.is_void() {
+            if has_anon_records {
+                writeln!(writer, ") {{")?;
+                write_wrap_union(name, &wrap_name, writer)?;
+                writeln!(writer, "{INDENT}__bindgen_wrap.orig = {name};")?;
+                if ret_ty.is_void() {
+                    write!(writer, "{INDENT}__bindgen_wrap.wrap(")?;
+                } else {
+                    write!(writer, "{INDENT}return __bindgen_wrap.wrap(")?;
+                }
+            } else if ret_ty.is_void() {
+                // Write `) { name(` if the function returns void and `) { return name(` if it does not.
                 write!(writer, ") {{ {name}(")?;
             } else {
                 write!(writer, ") {{ return {name}(")?;
@@ -144,6 +298,10 @@ impl<'a> CSerialize<'a> for Function {
         } else {
             // Write `, ...) {`
             writeln!(writer, ", ...) {{")?;
+
+            if has_anon_records {
+                write_wrap_union(name, &wrap_name, writer)?;
+            }
 
             // Declare the return type `RET_TY ret;` if their is a need to do so
             if !ret_ty.is_void() {
@@ -161,11 +319,19 @@ impl<'a> CSerialize<'a> for Function {
             )?;
 
             write!(writer, "{INDENT}")?;
+            if has_anon_records {
+                writeln!(writer, "__bindgen_wrap.orig = {name};")?;
+                write!(writer, "{INDENT}")?;
+            }
             // Write `ret = name(` or `name(` depending if the function returns something
             if !ret_ty.is_void() {
                 write!(writer, "ret = ")?;
             }
-            write!(writer, "{name}(")?;
+            if has_anon_records {
+                write!(writer, "__bindgen_wrap.wrap(")?;
+            } else {
+                write!(writer, "{name}(")?;
+            }
         }
 
         // Get the arguments names and insert at the right place if necessary `ap`
@@ -182,7 +348,15 @@ impl<'a> CSerialize<'a> for Function {
             write!(buf, "{name}").map_err(From::from)
         })?;
         #[rustfmt::skip]
-        write!(writer, ");{}", if wrap_as_variadic.is_none() { " " } else { "\n" })?;
+        write!(
+            writer,
+            ");{}",
+            if wrap_as_variadic.is_none() && !has_anon_records {
+                " "
+            } else {
+                "\n"
+            }
+        )?;
 
         if wrap_as_variadic.is_some() {
             // End va_list and return the result if their is one
