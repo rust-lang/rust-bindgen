@@ -857,3 +857,31 @@ fn test_wrap_static_fns() {
         .unwrap();
     }
 }
+
+#[test]
+fn test_wrap_static_fns_anon_record() {
+    let expect_path = PathBuf::from(
+        "tests/expectations/tests/generated/wrap_static_fns_anon_record.c",
+    );
+
+    let generated_path =
+        PathBuf::from(env!("OUT_DIR")).join("wrap_static_fns_anon_record");
+
+    Builder::default()
+        .header("tests/headers/wrap-static-fns-anon-record.h")
+        .wrap_static_fns(true)
+        .wrap_static_fns_path(generated_path.display().to_string())
+        .generate()
+        .expect("Failed to generate bindings");
+
+    let expected_c = fs::read_to_string(&expect_path)
+        .expect("Could not read generated wrap_static_fns_anon_record.c");
+
+    let actual_c = fs::read_to_string(generated_path.with_extension("c"))
+        .expect("Could not read actual wrap_static_fns_anon_record.c");
+
+    if expected_c != actual_c {
+        error_diff_mismatch(&actual_c, &expected_c, None, &expect_path)
+            .unwrap();
+    }
+}
