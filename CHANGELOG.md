@@ -254,6 +254,7 @@
 - Fixed a panic when generating bindings for Objective-C methods that declare C-style parameters (#3488).
 - Fixed a panic when an Objective-C method returns `Class`. The `Class` type is now generated as `*mut objc::runtime::Class` instead of an interface named after the enclosing declaration (#3484).
 - Fixed a stack overflow when generating bindings for nested alias template instantiations such as `U<U<int>>` (#3478).
+- Fixed `--no-derive-copy` generating `__BindgenUnionField` wrappers for unions whose fields are all primitive types, pointers or arrays of them. These are now generated as Rust `union`s (#1569).
 
 ## Security
 

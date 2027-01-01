@@ -12,7 +12,6 @@ use super::ty::{TypeKind, RUST_DERIVE_IN_ARRAY_LIMIT};
 use crate::callbacks::FieldInfo;
 use crate::clang;
 use crate::codegen::struct_layout::align_to;
-use crate::ir::derive::CanDeriveCopy;
 use crate::parse::ParseError;
 use crate::HashMap;
 use crate::NonCopyUnionStyle;
@@ -1816,8 +1815,11 @@ impl CompInfo {
 
         let all_can_copy = self.fields().iter().all(|f| match *f {
             Field::DataMember(ref field_data) => {
-                field_data.ty().can_derive_copy(ctx) &&
-                    !ctx.uses_any_template_parameters(field_data.ty().into())
+                let ty = field_data.ty();
+                ctx.lookup_can_derive_copy(ty) &&
+                    (ctx.options().derive_copy ||
+                        is_copy_without_derive(ctx, ty)) &&
+                    !ctx.uses_any_template_parameters(ty.into())
             }
             Field::Bitfields(_) => true,
         });
@@ -1833,6 +1835,26 @@ impl CompInfo {
         }
 
         (true, all_can_copy)
+    }
+}
+
+/// Whether `ty` is `Copy` in the generated bindings even when we don't derive
+/// `Copy`, that is, it contains no struct, union or enum.
+fn is_copy_without_derive(ctx: &BindgenContext, ty: TypeId) -> bool {
+    let ty = ty
+        .into_resolver()
+        .through_type_refs()
+        .through_type_aliases()
+        .resolve(ctx)
+        .expect_type();
+    match *ty.kind() {
+        TypeKind::Int(..) |
+        TypeKind::Float(..) |
+        TypeKind::Pointer(..) |
+        TypeKind::Reference(..) |
+        TypeKind::NullPtr => true,
+        TypeKind::Array(inner, _) => is_copy_without_derive(ctx, inner),
+        _ => false,
     }
 }
 
