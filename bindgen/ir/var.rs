@@ -316,6 +316,15 @@ impl ClangSubItemParser for Var {
                 ))
             }
             CXCursor_VarDecl => {
+                // Out-of-line definitions are visited under their lexical
+                // parent, so codegen cannot see the enclosing class template.
+                // There is no single variable to bind until specialization.
+                if cursor.is_in_non_fully_specialized_template() &&
+                    cursor.lexical_parent() != cursor.semantic_parent()
+                {
+                    return Err(ParseError::Continue);
+                }
+
                 let mut name = cursor.spelling();
                 if cursor.linkage() == CXLinkage_External {
                     if let Some(nm) = ctx.options().last_callback(|callbacks| {
