@@ -43,6 +43,7 @@ const _: () = {
     ][::std::mem::offset_of!(cat, standard_issue) - 0usize];
 };
 impl Default for cat {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

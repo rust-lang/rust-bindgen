@@ -30,6 +30,7 @@ const _: () = {
     ][::std::mem::offset_of!(_bindgen_ty_1, no_name) - 0usize];
 };
 impl Default for _bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

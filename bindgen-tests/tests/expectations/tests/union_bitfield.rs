@@ -278,6 +278,7 @@ const _: () = {
     ["Alignment of U4"][::std::mem::align_of::<U4>() - 4usize];
 };
 impl Default for U4 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -358,6 +359,7 @@ const _: () = {
     ["Alignment of B"][::std::mem::align_of::<B>() - 4usize];
 };
 impl Default for B {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

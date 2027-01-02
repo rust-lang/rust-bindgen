@@ -21,6 +21,7 @@ const _: () = {
     ][::std::mem::offset_of!(nsStyleUnion, mPointer) - 0usize];
 };
 impl Default for nsStyleUnion {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

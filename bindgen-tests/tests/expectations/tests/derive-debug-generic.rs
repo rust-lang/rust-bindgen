@@ -6,6 +6,7 @@ pub struct Generic<T> {
     pub t: [T; 40usize],
 }
 impl<T> Default for Generic<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

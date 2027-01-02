@@ -6,6 +6,7 @@ pub struct BaseUsesT<T> {
     pub t: *mut T,
 }
 impl<T> Default for BaseUsesT<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -22,6 +23,7 @@ pub struct CrtpUsesU<U> {
     pub usage: U,
 }
 impl<U> Default for CrtpUsesU<U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

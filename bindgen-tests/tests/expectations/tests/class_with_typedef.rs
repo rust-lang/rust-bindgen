@@ -38,6 +38,7 @@ unsafe extern "C" {
     pub fn C_anotherMethod(this: *mut C, c: AnotherInt);
 }
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -77,6 +78,7 @@ const _: () = {
     ["Offset of field: D::ptr"][::std::mem::offset_of!(D, ptr) - 72usize];
 };
 impl Default for D {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -31,6 +31,7 @@ const _: () = {
     ][::std::mem::offset_of!(foo, complexDouble) - 32usize];
 };
 impl Default for foo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

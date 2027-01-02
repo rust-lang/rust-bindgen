@@ -31,6 +31,7 @@ pub struct nsBaseHashtable_LookupResult {
     pub mTable: *mut nsBaseHashtable,
 }
 impl Default for nsBaseHashtable_LookupResult {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -46,6 +47,7 @@ pub struct nsBaseHashtable_EntryPtr {
     pub mExistingEntry: bool,
 }
 impl Default for nsBaseHashtable_EntryPtr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -55,6 +57,7 @@ impl Default for nsBaseHashtable_EntryPtr {
     }
 }
 impl Default for nsBaseHashtable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

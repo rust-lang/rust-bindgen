@@ -6,6 +6,7 @@ pub struct LinkedList {
     pub prev: *mut LinkedList,
 }
 impl Default for LinkedList {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -28,6 +29,7 @@ const _: () = {
     ][::std::mem::offset_of!(InstantiateIt, m_list) - 0usize];
 };
 impl Default for InstantiateIt {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

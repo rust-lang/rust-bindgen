@@ -25,6 +25,7 @@ const _: () = {
     ["Offset of field: union_b::b"][::std::mem::offset_of!(union_b, b) - 0usize];
 };
 impl Default for union_b {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -5,6 +5,7 @@ pub struct JS_PersistentRooted {
     pub _base: a,
 }
 impl Default for JS_PersistentRooted {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -19,6 +20,7 @@ pub struct a {
     pub b: *mut a,
 }
 impl Default for a {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

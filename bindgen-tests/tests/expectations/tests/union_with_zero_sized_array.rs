@@ -58,6 +58,7 @@ const _: () = {
     ["Offset of field: U::d2"][::std::mem::offset_of!(U, d2) - 0usize];
 };
 impl Default for U {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

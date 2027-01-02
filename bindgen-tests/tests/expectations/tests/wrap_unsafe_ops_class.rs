@@ -36,6 +36,7 @@ pub struct C {
     pub big_array: [::std::os::raw::c_char; 33usize],
 }
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -52,6 +53,7 @@ pub struct C_with_zero_length_array {
     pub zero_length_array: __IncompleteArrayField<::std::os::raw::c_char>,
 }
 impl Default for C_with_zero_length_array {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -74,6 +76,7 @@ pub struct C_with_incomplete_array {
     pub incomplete_array: __IncompleteArrayField<::std::os::raw::c_char>,
 }
 impl Default for C_with_incomplete_array {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -97,6 +100,7 @@ pub struct C_with_zero_length_array_and_incomplete_array {
     pub incomplete_array: __IncompleteArrayField<::std::os::raw::c_char>,
 }
 impl Default for C_with_zero_length_array_and_incomplete_array {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -124,6 +128,7 @@ pub struct IncompleteArrayNonCopiable {
     pub incomplete_array: __IncompleteArrayField<C>,
 }
 impl Default for IncompleteArrayNonCopiable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -139,6 +144,7 @@ pub union Union {
     pub i: ::std::os::raw::c_int,
 }
 impl Default for Union {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -153,6 +159,7 @@ pub struct WithUnion {
     pub data: Union,
 }
 impl Default for WithUnion {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

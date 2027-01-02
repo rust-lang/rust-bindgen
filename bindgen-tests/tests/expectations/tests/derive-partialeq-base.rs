@@ -11,6 +11,7 @@ const _: () = {
     ["Offset of field: Base::large"][::std::mem::offset_of!(Base, large) - 0usize];
 };
 impl Default for Base {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -34,6 +35,7 @@ const _: () = {
     ][::std::mem::align_of::<ShouldDerivePartialEq>() - 4usize];
 };
 impl Default for ShouldDerivePartialEq {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

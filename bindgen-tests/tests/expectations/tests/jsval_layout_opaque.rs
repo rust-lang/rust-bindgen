@@ -379,6 +379,7 @@ const _: () = {
     ][::std::mem::align_of::<jsval_layout__bindgen_ty_1>() - 8usize];
 };
 impl Default for jsval_layout__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -529,6 +530,7 @@ const _: () = {
     ][::std::mem::offset_of!(jsval_layout__bindgen_ty_2__bindgen_ty_1, why) - 0usize];
 };
 impl Default for jsval_layout__bindgen_ty_2__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -550,6 +552,7 @@ const _: () = {
     ][::std::mem::offset_of!(jsval_layout__bindgen_ty_2, payload) - 0usize];
 };
 impl Default for jsval_layout__bindgen_ty_2 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -585,6 +588,7 @@ const _: () = {
     ][::std::mem::offset_of!(jsval_layout, asUIntPtr) - 0usize];
 };
 impl Default for jsval_layout {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -605,6 +609,7 @@ const _: () = {
     ["Offset of field: Value::data"][::std::mem::offset_of!(Value, data) - 0usize];
 };
 impl Default for Value {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

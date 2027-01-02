@@ -11,6 +11,7 @@ pub struct Wrapper_Wrapped<T> {
     pub t: T,
 }
 impl<T> Default for Wrapper_Wrapped<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

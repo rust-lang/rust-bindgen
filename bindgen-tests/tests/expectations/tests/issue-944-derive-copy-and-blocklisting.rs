@@ -14,6 +14,7 @@ const _: () = {
     ][::std::mem::offset_of!(ShouldNotBeCopy, a) - 0usize];
 };
 impl Default for ShouldNotBeCopy {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -73,6 +73,7 @@ const _: () = {
     ][::std::mem::offset_of!(foo__bindgen_ty_1, b) - 0usize];
 };
 impl Default for foo__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -88,6 +89,7 @@ const _: () = {
     ["Offset of field: foo::a"][::std::mem::offset_of!(foo, a) - 0usize];
 };
 impl Default for foo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

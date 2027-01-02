@@ -331,6 +331,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_kni_fifo, buffer) - 16usize];
 };
 impl Default for rte_kni_fifo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

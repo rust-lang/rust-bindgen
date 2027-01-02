@@ -11,6 +11,7 @@ pub struct Thing_Inner<T> {
     pub ptr: *mut T,
 }
 impl<T> Default for Thing_Inner<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -26,6 +27,7 @@ pub struct Thing_AnotherInner<T> {
     pub _base: Thing_Inner<T>,
 }
 impl<T> Default for Thing_AnotherInner<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

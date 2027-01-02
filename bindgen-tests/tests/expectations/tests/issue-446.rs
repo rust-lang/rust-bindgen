@@ -5,6 +5,7 @@ pub struct List {
     pub next: *mut List,
 }
 impl Default for List {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -19,6 +20,7 @@ pub struct PersistentRooted {
     pub root_list: List,
 }
 impl Default for PersistentRooted {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

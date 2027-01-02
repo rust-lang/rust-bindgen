@@ -21,6 +21,7 @@ const _: () = {
     ][::std::mem::offset_of!(cmdline_token_hdr, offset) - 8usize];
 };
 impl Default for cmdline_token_hdr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -134,6 +135,7 @@ const _: () = {
     ][::std::mem::offset_of!(cmdline_token_num_data, type_) - 0usize];
 };
 impl Default for cmdline_token_num_data {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -162,6 +164,7 @@ const _: () = {
     ][::std::mem::offset_of!(cmdline_token_num, num_data) - 16usize];
 };
 impl Default for cmdline_token_num {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

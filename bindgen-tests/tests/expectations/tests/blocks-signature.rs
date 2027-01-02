@@ -44,6 +44,7 @@ const _: () = {
     ][::std::mem::offset_of!(contains_block_pointers, ptr_val) - 8usize];
 };
 impl Default for contains_block_pointers {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

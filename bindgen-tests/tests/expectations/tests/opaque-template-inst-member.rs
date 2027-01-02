@@ -56,6 +56,7 @@ const _: () = {
     ][::std::mem::offset_of!(InheritsOpaqueTemplate, wow) - 408usize];
 };
 impl Default for InheritsOpaqueTemplate {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

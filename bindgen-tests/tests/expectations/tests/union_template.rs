@@ -11,6 +11,7 @@ pub union NastyStruct__bindgen_ty_1 {
     pub mDummy: ::std::os::raw::c_ulong,
 }
 impl Default for NastyStruct__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -25,6 +26,7 @@ pub union NastyStruct__bindgen_ty_2 {
     pub wut: *mut ::std::os::raw::c_int,
 }
 impl Default for NastyStruct__bindgen_ty_2 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -34,6 +36,7 @@ impl Default for NastyStruct__bindgen_ty_2 {
     }
 }
 impl Default for NastyStruct {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -48,6 +51,7 @@ pub union Whatever {
     pub mInt: ::std::os::raw::c_int,
 }
 impl Default for Whatever {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

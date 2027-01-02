@@ -13,6 +13,7 @@ pub mod root {
             pub member: T,
         }
         impl<T> Default for Template<T> {
+            #[inline]
             fn default() -> Self {
                 let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
                 unsafe {
@@ -61,6 +62,7 @@ pub mod root {
             ][::std::mem::offset_of!(ContainsInstantiation, not_opaque) - 0usize];
         };
         impl Default for ContainsInstantiation {
+            #[inline]
             fn default() -> Self {
                 let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
                 unsafe {

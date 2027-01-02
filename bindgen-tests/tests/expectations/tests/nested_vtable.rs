@@ -16,6 +16,7 @@ const _: () = {
     ["Alignment of nsISupports"][::std::mem::align_of::<nsISupports>() - 8usize];
 };
 impl Default for nsISupports {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -41,6 +42,7 @@ const _: () = {
     ["Alignment of nsIRunnable"][::std::mem::align_of::<nsIRunnable>() - 8usize];
 };
 impl Default for nsIRunnable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -60,6 +62,7 @@ const _: () = {
     ["Alignment of Runnable"][::std::mem::align_of::<Runnable>() - 8usize];
 };
 impl Default for Runnable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

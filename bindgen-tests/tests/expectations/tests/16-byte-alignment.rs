@@ -48,6 +48,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_ipv4_tuple__bindgen_ty_1, sctp_tag) - 0usize];
 };
 impl Default for rte_ipv4_tuple__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -68,6 +69,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_ipv4_tuple, dst_addr) - 4usize];
 };
 impl Default for rte_ipv4_tuple {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -125,6 +127,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_ipv6_tuple__bindgen_ty_1, sctp_tag) - 0usize];
 };
 impl Default for rte_ipv6_tuple__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -145,6 +148,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_ipv6_tuple, dst_addr) - 16usize];
 };
 impl Default for rte_ipv6_tuple {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -174,6 +178,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_thash_tuple, v6) - 0usize];
 };
 impl Default for rte_thash_tuple {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -334,6 +334,7 @@ const _: () = {
     ][::std::mem::offset_of!(Weird, mTextRendering) - 18usize];
 };
 impl Default for Weird {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -6,6 +6,7 @@ pub struct Foo<T> {
     pub t_member: T,
 }
 impl<T> Default for Foo<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -26,6 +27,7 @@ pub struct Quux<V> {
     pub v_member: V,
 }
 impl<V> Default for Quux<V> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

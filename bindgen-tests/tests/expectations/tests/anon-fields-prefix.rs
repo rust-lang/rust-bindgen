@@ -63,6 +63,7 @@ const _: () = {
     ["Offset of field: color::v3"][::std::mem::offset_of!(color, v3) - 0usize];
 };
 impl Default for color {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

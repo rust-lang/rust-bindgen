@@ -8,6 +8,7 @@ pub struct Entry<K, V> {
     pub mData: V,
 }
 impl<K, V> Default for Entry<K, V> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -31,6 +32,7 @@ pub struct nsBaseHashtable_EntryPtr<K, V> {
     pub mExistingEntry: bool,
 }
 impl<K, V> Default for nsBaseHashtable_EntryPtr<K, V> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

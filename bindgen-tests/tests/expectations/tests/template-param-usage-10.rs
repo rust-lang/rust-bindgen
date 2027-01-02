@@ -17,6 +17,7 @@ pub struct DoublyIndirectUsage_IndirectUsage<T, U> {
     pub another: DoublyIndirectUsage_Typedefed<U>,
 }
 impl<T, U> Default for DoublyIndirectUsage_IndirectUsage<T, U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -26,6 +27,7 @@ impl<T, U> Default for DoublyIndirectUsage_IndirectUsage<T, U> {
     }
 }
 impl<T, U> Default for DoublyIndirectUsage<T, U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

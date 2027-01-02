@@ -36,6 +36,7 @@ const _: () = {
     ["Offset of field: ip_frag::mb"][::std::mem::offset_of!(ip_frag, mb) - 8usize];
 };
 impl Default for ip_frag {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -112,6 +113,7 @@ const _: () = {
     ][::std::mem::offset_of!(ip_frag_pkt__bindgen_ty_1, tqe_prev) - 8usize];
 };
 impl Default for ip_frag_pkt__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -147,6 +149,7 @@ const _: () = {
     ][::std::mem::offset_of!(ip_frag_pkt, frags) - 80usize];
 };
 impl Default for ip_frag_pkt {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

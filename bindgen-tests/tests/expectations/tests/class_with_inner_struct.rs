@@ -35,6 +35,7 @@ const _: () = {
     ][::std::mem::offset_of!(A__bindgen_ty_1, f) - 0usize];
 };
 impl Default for A__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -57,6 +58,7 @@ const _: () = {
     ][::std::mem::offset_of!(A__bindgen_ty_2, d) - 0usize];
 };
 impl Default for A__bindgen_ty_2 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -73,6 +75,7 @@ const _: () = {
     ["Offset of field: A::named_union"][::std::mem::offset_of!(A, named_union) - 4usize];
 };
 impl Default for A {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -178,6 +181,7 @@ const _: () = {
     ][::std::mem::offset_of!(C__bindgen_ty_1__bindgen_ty_2, mSteps) - 4usize];
 };
 impl Default for C__bindgen_ty_1__bindgen_ty_2 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -195,6 +199,7 @@ const _: () = {
     ][::std::mem::offset_of!(C__bindgen_ty_1, mFunc) - 0usize];
 };
 impl Default for C__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -225,6 +230,7 @@ const _: () = {
     ["Offset of field: C::d"][::std::mem::offset_of!(C, d) - 0usize];
 };
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

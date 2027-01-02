@@ -38,6 +38,7 @@ pub union mozilla_StyleShapeSource__bindgen_ty_1 {
     pub mFragmentOrURL: *mut mozilla_FragmentOrURL,
 }
 impl Default for mozilla_StyleShapeSource__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -47,6 +48,7 @@ impl Default for mozilla_StyleShapeSource__bindgen_ty_1 {
     }
 }
 impl Default for mozilla_StyleShapeSource {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -67,6 +69,7 @@ const _: () = {
     ["Offset of field: Bar::mFoo"][::std::mem::offset_of!(Bar, mFoo) - 0usize];
 };
 impl Default for Bar {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -86,6 +89,7 @@ const _: () = {
     ["Offset of field: nsFoo::mBar"][::std::mem::offset_of!(nsFoo, mBar) - 0usize];
 };
 impl Default for nsFoo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

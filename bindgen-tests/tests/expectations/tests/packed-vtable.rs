@@ -12,6 +12,7 @@ const _: () = {
     ["Alignment of PackedVtable"][::std::mem::align_of::<PackedVtable>() - 1usize];
 };
 impl Default for PackedVtable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

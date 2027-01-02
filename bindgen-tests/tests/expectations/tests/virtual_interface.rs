@@ -20,6 +20,7 @@ const _: () = {
     ][::std::mem::align_of::<PureVirtualIFace>() - 8usize];
 };
 impl Default for PureVirtualIFace {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -45,6 +46,7 @@ const _: () = {
     ][::std::mem::align_of::<AnotherInterface>() - 8usize];
 };
 impl Default for AnotherInterface {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -64,6 +66,7 @@ const _: () = {
     ["Alignment of Implementation"][::std::mem::align_of::<Implementation>() - 8usize];
 };
 impl Default for Implementation {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -84,6 +87,7 @@ const _: () = {
     ["Alignment of DoubleImpl"][::std::mem::align_of::<DoubleImpl>() - 8usize];
 };
 impl Default for DoubleImpl {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

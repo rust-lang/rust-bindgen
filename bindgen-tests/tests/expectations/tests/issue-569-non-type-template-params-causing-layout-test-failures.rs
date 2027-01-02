@@ -14,6 +14,7 @@ pub struct JS_Base {
     pub f: JS_Alias,
 }
 impl Default for JS_Base {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -33,6 +34,7 @@ const _: () = {
     ["Alignment of JS_AutoIdVector"][::std::mem::align_of::<JS_AutoIdVector>() - 1usize];
 };
 impl Default for JS_AutoIdVector {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

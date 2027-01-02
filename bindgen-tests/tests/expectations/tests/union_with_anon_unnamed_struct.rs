@@ -41,6 +41,7 @@ const _: () = {
     ["Offset of field: pixel::rgba"][::std::mem::offset_of!(pixel, rgba) - 0usize];
 };
 impl Default for pixel {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

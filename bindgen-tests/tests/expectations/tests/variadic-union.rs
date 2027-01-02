@@ -4,6 +4,7 @@ pub union _Variadic_union {
     pub _address: u8,
 }
 impl Default for _Variadic_union {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

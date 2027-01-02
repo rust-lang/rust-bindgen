@@ -33,6 +33,7 @@ const _: () = {
     ][::std::mem::offset_of!(Container, constPointerRef) - 40usize];
 };
 impl Default for Container {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

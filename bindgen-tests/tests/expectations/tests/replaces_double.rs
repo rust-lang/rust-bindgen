@@ -6,6 +6,7 @@ pub struct Wrapper_Wrapped<T> {
     pub t: T,
 }
 impl<T> Default for Wrapper_Wrapped<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -24,6 +25,7 @@ pub struct Rooted<T> {
 /// <div rustbindgen replaces="Rooted_MaybeWrapped"></div>
 pub type Rooted_MaybeWrapped<T> = T;
 impl<T> Default for Rooted<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

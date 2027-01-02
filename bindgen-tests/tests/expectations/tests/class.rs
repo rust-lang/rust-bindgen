@@ -43,6 +43,7 @@ const _: () = {
     ["Offset of field: C::big_array"][::std::mem::offset_of!(C, big_array) - 4usize];
 };
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -77,6 +78,7 @@ const _: () = {
     ][::std::mem::offset_of!(C_with_zero_length_array, zero_length_array) - 37usize];
 };
 impl Default for C_with_zero_length_array {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -132,6 +134,7 @@ const _: () = {
     ][::std::mem::offset_of!(C_with_incomplete_array, incomplete_array) - 37usize];
 };
 impl Default for C_with_incomplete_array {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -196,6 +199,7 @@ const _: () = {
     ) - 37usize];
 };
 impl Default for C_with_zero_length_array_and_incomplete_array {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -268,6 +272,7 @@ const _: () = {
     ][::std::mem::offset_of!(IncompleteArrayNonCopiable, incomplete_array) - 8usize];
 };
 impl Default for IncompleteArrayNonCopiable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -290,6 +295,7 @@ const _: () = {
     ["Offset of field: Union::i"][::std::mem::offset_of!(Union, i) - 0usize];
 };
 impl Default for Union {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -312,6 +318,7 @@ const _: () = {
     ][::std::mem::offset_of!(WithUnion, data) - 0usize];
 };
 impl Default for WithUnion {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

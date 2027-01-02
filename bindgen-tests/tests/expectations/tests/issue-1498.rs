@@ -40,6 +40,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_memseg__bindgen_ty_1, addr_64) - 0usize];
 };
 impl Default for rte_memseg__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -72,6 +73,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_memseg, nrank) - 40usize];
 };
 impl Default for rte_memseg {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

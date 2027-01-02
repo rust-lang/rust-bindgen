@@ -19,6 +19,7 @@ const _: () = {
     ][::std::mem::offset_of!(ShouldNotDeriveDefault, a) - 0usize];
 };
 impl Default for ShouldNotDeriveDefault {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

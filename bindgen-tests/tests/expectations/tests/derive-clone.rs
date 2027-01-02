@@ -16,6 +16,7 @@ const _: () = {
     ][::std::mem::offset_of!(ShouldDeriveClone, large) - 0usize];
 };
 impl Default for ShouldDeriveClone {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

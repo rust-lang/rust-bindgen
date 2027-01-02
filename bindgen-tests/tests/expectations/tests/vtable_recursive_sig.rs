@@ -14,6 +14,7 @@ const _: () = {
     ["Alignment of Base"][::std::mem::align_of::<Base>() - 8usize];
 };
 impl Default for Base {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -37,6 +38,7 @@ const _: () = {
     ["Alignment of Derived"][::std::mem::align_of::<Derived>() - 8usize];
 };
 impl Default for Derived {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

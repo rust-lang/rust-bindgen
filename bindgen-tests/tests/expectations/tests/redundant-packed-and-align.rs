@@ -440,6 +440,7 @@ const _: () = {
     ][::std::mem::offset_of!(redundant_packed_union, b) - 0usize];
 };
 impl Default for redundant_packed_union {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

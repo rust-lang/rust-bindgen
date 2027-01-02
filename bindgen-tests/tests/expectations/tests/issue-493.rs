@@ -58,6 +58,7 @@ pub struct basic_string___long {
     pub __data_: basic_string_pointer,
 }
 impl Default for basic_string___long {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -83,6 +84,7 @@ pub union basic_string___short__bindgen_ty_1 {
     pub __lx: basic_string_value_type,
 }
 impl Default for basic_string___short__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -92,6 +94,7 @@ impl Default for basic_string___short__bindgen_ty_1 {
     }
 }
 impl Default for basic_string___short {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -108,6 +111,7 @@ pub struct basic_string___ulx {
     pub bindgen_union_field: [u8; 0usize],
 }
 impl Default for basic_string___ulx {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -128,6 +132,7 @@ pub struct basic_string___raw {
     pub __words: *mut basic_string_size_type,
 }
 impl Default for basic_string___raw {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -149,6 +154,7 @@ pub struct basic_string___rep__bindgen_ty_1 {
     pub bindgen_union_field: [u8; 0usize],
 }
 impl Default for basic_string___rep__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -158,6 +164,7 @@ impl Default for basic_string___rep__bindgen_ty_1 {
     }
 }
 impl Default for basic_string___rep {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

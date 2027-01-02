@@ -8,6 +8,7 @@ pub struct Holder<T> {
     pub value: T,
 }
 impl<T> Default for Holder<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -35,6 +36,7 @@ const _: () = {
     ["Offset of field: Nested::d"][::std::mem::offset_of!(Nested, d) - 24usize];
 };
 impl Default for Nested {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -50,6 +52,7 @@ pub struct Generic<T> {
     pub x: Id<Id<T>>,
 }
 impl<T> Default for Generic<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -71,6 +74,7 @@ const _: () = {
     ["Offset of field: Outer::m"][::std::mem::offset_of!(Outer, m) - 0usize];
 };
 impl Default for Outer {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -97,6 +101,7 @@ const _: () = {
     ][::std::mem::offset_of!(Anonymous, size) - 8usize];
 };
 impl Default for Anonymous {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -274,6 +274,7 @@ pub struct foo<T> {
     pub _bitfield_1: __BindgenBitfieldUnit<[u8; 1usize]>,
 }
 impl<T> Default for foo<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

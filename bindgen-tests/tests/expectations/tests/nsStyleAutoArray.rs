@@ -6,6 +6,7 @@ pub struct nsTArray<T> {
     pub mBuff: *mut T,
 }
 impl<T> Default for nsTArray<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -27,6 +28,7 @@ pub enum nsStyleAutoArray_WithSingleInitialElement {
     WITH_SINGLE_INITIAL_ELEMENT = 0,
 }
 impl<T> Default for nsStyleAutoArray<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

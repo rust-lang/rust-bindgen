@@ -364,6 +364,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_1, refcnt) - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -773,6 +774,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_2, packet_type) - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_2 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -850,6 +852,7 @@ const _: () = {
         - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_3__bindgen_ty_1__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -871,6 +874,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_3__bindgen_ty_1, hi) - 4usize];
 };
 impl Default for rte_mbuf__bindgen_ty_3__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -922,6 +926,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_3, usr) - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_3 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -954,6 +959,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_4, udata64) - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_4 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1313,6 +1319,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mbuf__bindgen_ty_5, tx_offload) - 0usize];
 };
 impl Default for rte_mbuf__bindgen_ty_5 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1390,6 +1397,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mbuf, timesync) - 98usize];
 };
 impl Default for rte_mbuf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

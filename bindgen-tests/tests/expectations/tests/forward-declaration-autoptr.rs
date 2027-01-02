@@ -11,6 +11,7 @@ pub struct RefPtr<T> {
     pub m_inner: *mut T,
 }
 impl<T> Default for RefPtr<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -31,6 +32,7 @@ const _: () = {
     ["Offset of field: Bar::m_member"][::std::mem::offset_of!(Bar, m_member) - 0usize];
 };
 impl Default for Bar {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

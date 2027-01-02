@@ -347,6 +347,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_rxmode, split_hdr_size) - 8usize];
 };
 impl Default for rte_eth_rxmode {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -867,6 +868,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_txmode, pvid) - 4usize];
 };
 impl Default for rte_eth_txmode {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1085,6 +1087,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_rss_conf, rss_hf) - 16usize];
 };
 impl Default for rte_eth_rss_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1192,6 +1195,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_vmdq_dcb_conf, dcb_tc) - 1032usize];
 };
 impl Default for rte_eth_vmdq_dcb_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1224,6 +1228,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_dcb_rx_conf, dcb_tc) - 4usize];
 };
 impl Default for rte_eth_dcb_rx_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1256,6 +1261,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_vmdq_dcb_tx_conf, dcb_tc) - 4usize];
 };
 impl Default for rte_eth_vmdq_dcb_tx_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1288,6 +1294,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_dcb_tx_conf, dcb_tc) - 4usize];
 };
 impl Default for rte_eth_dcb_tx_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1315,6 +1322,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_vmdq_tx_conf, nb_queue_pools) - 0usize];
 };
 impl Default for rte_eth_vmdq_tx_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1395,6 +1403,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_vmdq_rx_conf, pool_map) - 16usize];
 };
 impl Default for rte_eth_vmdq_rx_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1608,6 +1617,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_flex_payload_cfg, src_offset) - 4usize];
 };
 impl Default for rte_eth_flex_payload_cfg {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1673,6 +1683,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_fdir_flex_conf, flex_mask) - 292usize];
 };
 impl Default for rte_eth_fdir_flex_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1723,6 +1734,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_fdir_conf, flex_conf) - 84usize];
 };
 impl Default for rte_fdir_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1818,6 +1830,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_conf__bindgen_ty_1, vmdq_rx_conf) - 1080usize];
 };
 impl Default for rte_eth_conf__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1852,6 +1865,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_conf__bindgen_ty_2, vmdq_tx_conf) - 0usize];
 };
 impl Default for rte_eth_conf__bindgen_ty_2 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1893,6 +1907,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_eth_conf, intr_conf) - 2940usize];
 };
 impl Default for rte_eth_conf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

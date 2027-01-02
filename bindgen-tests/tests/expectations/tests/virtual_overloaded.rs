@@ -15,6 +15,7 @@ const _: () = {
     ["Alignment of C"][::std::mem::align_of::<C>() - 8usize];
 };
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

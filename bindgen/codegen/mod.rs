@@ -2952,6 +2952,7 @@ impl CodeGenerator for CompInfo {
             // involved.
             result.push(quote! {
                 impl #impl_generics_labels Default for #ty_for_impl {
+                    #[inline]
                     fn default() -> Self {
                         #body
                     }

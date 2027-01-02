@@ -287,6 +287,7 @@ const _: () = {
     ["Alignment of TaggedPtr"][::std::mem::align_of::<TaggedPtr>() - 8usize];
 };
 impl Default for TaggedPtr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

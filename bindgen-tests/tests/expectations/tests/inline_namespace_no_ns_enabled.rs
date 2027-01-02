@@ -13,6 +13,7 @@ pub struct std_basic_string_Alloc_hider {
     pub storage: *mut ::std::os::raw::c_void,
 }
 impl Default for std_basic_string_Alloc_hider {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -28,6 +29,7 @@ pub struct std_basic_string__bindgen_ty_1<CharT> {
     pub inline_storage: [CharT; 4usize],
 }
 impl<CharT> Default for std_basic_string__bindgen_ty_1<CharT> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -37,6 +39,7 @@ impl<CharT> Default for std_basic_string__bindgen_ty_1<CharT> {
     }
 }
 impl<CharT> Default for std_basic_string<CharT> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

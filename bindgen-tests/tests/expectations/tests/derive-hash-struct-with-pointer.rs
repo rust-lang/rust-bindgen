@@ -14,6 +14,7 @@ const _: () = {
     ][::std::mem::offset_of!(ConstPtrMutObj, bar) - 0usize];
 };
 impl Default for ConstPtrMutObj {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -36,6 +37,7 @@ const _: () = {
     ][::std::mem::offset_of!(MutPtrMutObj, bar) - 0usize];
 };
 impl Default for MutPtrMutObj {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -58,6 +60,7 @@ const _: () = {
     ][::std::mem::offset_of!(MutPtrConstObj, bar) - 0usize];
 };
 impl Default for MutPtrConstObj {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -82,6 +85,7 @@ const _: () = {
     ][::std::mem::offset_of!(ConstPtrConstObj, bar) - 0usize];
 };
 impl Default for ConstPtrConstObj {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

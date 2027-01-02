@@ -11,6 +11,7 @@ pub struct DefaultButWaitDerived {
     pub whatever: DefaultButWait,
 }
 impl Default for DefaultButWaitDerived {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

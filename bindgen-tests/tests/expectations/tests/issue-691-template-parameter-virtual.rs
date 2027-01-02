@@ -12,6 +12,7 @@ const _: () = {
     ["Alignment of VirtualMethods"][::std::mem::align_of::<VirtualMethods>() - 8usize];
 };
 impl Default for VirtualMethods {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -40,6 +41,7 @@ const _: () = {
     ][::std::mem::align_of::<ServoElementSnapshotTable>() - 4usize];
 };
 impl Default for ServoElementSnapshotTable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -8,6 +8,7 @@ pub struct Foo<T, U> {
     pub u: U,
 }
 impl<T, U> Default for Foo<T, U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

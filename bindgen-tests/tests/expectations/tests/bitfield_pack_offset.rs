@@ -286,6 +286,7 @@ const _: () = {
     ][::std::mem::offset_of!(A, description1) - 16usize];
 };
 impl Default for A {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
