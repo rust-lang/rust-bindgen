@@ -39,7 +39,7 @@ and introduce yourself.
   - [Tag and publish](#tag-and-publish)
   - [Create a new release on Github](#create-a-new-release-on-github)
   - [What to do if a Github release fails](#what-to-do-if-a-github-release-fails)
-  - [Create a new crates.io release](#create-a-new-cratesio-release)
+  - [Create a new crates.io release](#creating-a-new-cratesio-release)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -252,11 +252,11 @@ See [./csmith-fuzzing/README.md](./csmith-fuzzing/README.md) for details.
 
 ### Property tests for `bindgen` with `quickchecking`
 
-The `tests/quickchecking` crate generates property tests for `bindgen`.
+The `bindgen-tests/tests/quickchecking` crate generates property tests for `bindgen`.
 From the crate's directory you can run the tests with `cargo run`. For details
 on additional configuration including how to preserve / inspect the generated
 property tests, see
-[`./tests/quickchecking/README.md`](./tests/quickchecking/README.md).
+[`./bindgen-tests/tests/quickchecking/README.md`](./bindgen-tests/tests/quickchecking/README.md).
 
 ## Code Overview
 
@@ -580,7 +580,7 @@ The `patch` and `minor` refer to semver concepts:
 - `minor` would bump **v0.68.2** to **v0.69.0**
 
 > NOTE:
-> We use the `--no-publish`, because the crates are published to crates.io via a separate [CI workflow](#create-a-new-cratesio-release).
+> We use the `--no-publish`, because the crates are published to crates.io via a separate [CI workflow](#creating-a-new-cratesio-release).
 
 ### Create a new release on Github
 
