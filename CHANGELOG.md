@@ -248,6 +248,9 @@
 # Unreleased
 ## Added
 ## Changed
+
+- Generated `Default` implementations are now marked `#[inline]` (#3494).
+
 ## Removed
 ## Fixed
 

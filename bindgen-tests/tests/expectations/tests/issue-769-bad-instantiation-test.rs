@@ -10,6 +10,7 @@ pub mod root {
         pub member: T,
     }
     impl<T> Default for Rooted<T> {
+        #[inline]
         fn default() -> Self {
             let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
             unsafe {

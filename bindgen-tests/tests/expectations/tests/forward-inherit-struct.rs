@@ -10,6 +10,7 @@ pub struct Rooted {
     pub _address: u8,
 }
 impl Default for Rooted {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

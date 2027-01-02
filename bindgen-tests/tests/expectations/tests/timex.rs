@@ -279,6 +279,7 @@ const _: () = {
     ["Offset of field: timex::tai"][::std::mem::offset_of!(timex, tai) - 0usize];
 };
 impl Default for timex {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -302,6 +303,7 @@ const _: () = {
     ][::std::mem::offset_of!(timex_named, tai) - 0usize];
 };
 impl Default for timex_named {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

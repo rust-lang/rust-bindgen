@@ -13,6 +13,7 @@ const _: () = {
     ["Offset of field: Union::word"][::std::mem::offset_of!(Union, word) - 0usize];
 };
 impl Default for Union {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -65,6 +66,7 @@ const _: () = {
     ][::std::mem::offset_of!(StructContainingUnionAlias, ua) - 0usize];
 };
 impl Default for StructContainingUnionAlias {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

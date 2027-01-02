@@ -750,6 +750,7 @@ const _: () = {
     ][::std::mem::align_of::<WithAnonUnion__bindgen_ty_1>() - 1usize];
 };
 impl Default for WithAnonUnion__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -764,6 +765,7 @@ const _: () = {
     ["Alignment of WithAnonUnion"][::std::mem::align_of::<WithAnonUnion>() - 1usize];
 };
 impl Default for WithAnonUnion {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

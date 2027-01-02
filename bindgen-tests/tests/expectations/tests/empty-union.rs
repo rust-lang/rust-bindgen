@@ -5,6 +5,7 @@ pub union a__bindgen_ty_1 {
     pub _address: u8,
 }
 impl Default for a__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

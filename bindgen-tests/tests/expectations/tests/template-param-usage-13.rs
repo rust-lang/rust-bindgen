@@ -12,6 +12,7 @@ pub struct CrtpUsesU<U> {
     pub usage: U,
 }
 impl<U> Default for CrtpUsesU<U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

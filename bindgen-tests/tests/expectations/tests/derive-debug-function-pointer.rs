@@ -18,6 +18,7 @@ const _: () = {
     ][::std::mem::offset_of!(Nice, large_array) - 8usize];
 };
 impl Default for Nice {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -12,6 +12,7 @@ const _: () = {
     ["Alignment of nsSlots"][::std::mem::align_of::<nsSlots>() - 8usize];
 };
 impl Default for nsSlots {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

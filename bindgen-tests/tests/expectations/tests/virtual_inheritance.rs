@@ -13,6 +13,7 @@ pub struct B {
     pub bar: ::std::os::raw::c_int,
 }
 impl Default for B {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -30,6 +31,7 @@ pub struct C {
     pub baz: ::std::os::raw::c_int,
 }
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -46,6 +48,7 @@ pub struct D {
     pub bazz: ::std::os::raw::c_int,
 }
 impl Default for D {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

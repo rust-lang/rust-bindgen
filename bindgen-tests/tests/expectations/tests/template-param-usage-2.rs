@@ -12,6 +12,7 @@ pub struct UsesTemplateParameter_AlsoUsesTemplateParameter<T> {
     pub also: T,
 }
 impl<T> Default for UsesTemplateParameter_AlsoUsesTemplateParameter<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -21,6 +22,7 @@ impl<T> Default for UsesTemplateParameter_AlsoUsesTemplateParameter<T> {
     }
 }
 impl<T> Default for UsesTemplateParameter<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

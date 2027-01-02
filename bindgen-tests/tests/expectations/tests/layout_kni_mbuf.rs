@@ -74,6 +74,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_kni_mbuf, next) - 80usize];
 };
 impl Default for rte_kni_mbuf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

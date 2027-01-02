@@ -22,6 +22,7 @@ const _: () = {
     ][::std::mem::offset_of!(ShouldNotDerivePartialEq, b) - 0usize];
 };
 impl Default for ShouldNotDerivePartialEq {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

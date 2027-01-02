@@ -18,6 +18,7 @@ const _: () = {
     ][::std::mem::offset_of!(ShouldManuallyImplDebug, a) - 0usize];
 };
 impl Default for ShouldManuallyImplDebug {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -11,6 +11,7 @@ pub struct Foo_InnerType<T> {
     pub t: T,
 }
 impl<T> Default for Foo_InnerType<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

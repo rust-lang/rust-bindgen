@@ -32,6 +32,7 @@ const _: () = {
     ][::std::mem::offset_of!(TestDoublePtr, mMember) - 0usize];
 };
 impl Default for TestDoublePtr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -67,6 +68,7 @@ const _: () = {
     ][::std::mem::offset_of!(TestFloatPtr, mMember) - 0usize];
 };
 impl Default for TestFloatPtr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

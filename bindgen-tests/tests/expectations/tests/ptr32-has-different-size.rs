@@ -13,6 +13,7 @@ const _: () = {
     ][::std::mem::offset_of!(TEST_STRUCT, ptr_32bit) - 0usize];
 };
 impl Default for TEST_STRUCT {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -17,6 +17,7 @@ pub struct e<c> {
     pub d: RefPtr<c>,
 }
 impl<c> Default for e<c> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -41,6 +42,7 @@ const _: () = {
     ["Offset of field: g::h"][::std::mem::offset_of!(g, h) - 0usize];
 };
 impl Default for g {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -59,6 +61,7 @@ const _: () = {
     ["Alignment of b"][::std::mem::align_of::<b>() - 1usize];
 };
 impl Default for b {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -42,6 +42,7 @@ pub mod root {
         pub m_c_arr: [T; 10usize],
     }
     impl<T> Default for C<T> {
+        #[inline]
         fn default() -> Self {
             let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
             unsafe {
@@ -61,6 +62,7 @@ pub mod root {
             pub m_c: root::C<T>,
         }
         impl<T> Default for D<T> {
+            #[inline]
             fn default() -> Self {
                 let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
                 unsafe {

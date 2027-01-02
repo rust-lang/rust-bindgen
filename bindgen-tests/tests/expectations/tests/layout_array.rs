@@ -87,6 +87,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mempool_ops, get_count) - 64usize];
 };
 impl Default for rte_mempool_ops {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -147,6 +148,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_mempool_ops_table, ops) - 64usize];
 };
 impl Default for rte_mempool_ops_table {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -183,6 +185,7 @@ const _: () = {
     ][::std::mem::offset_of!(malloc_heap__bindgen_ty_1, lh_first) - 0usize];
 };
 impl Default for malloc_heap__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -209,6 +212,7 @@ const _: () = {
     ][::std::mem::offset_of!(malloc_heap, total_size) - 120usize];
 };
 impl Default for malloc_heap {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

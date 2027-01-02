@@ -11,6 +11,7 @@ pub struct ClassA_ClassAInner<T> {
     pub x: *mut T,
 }
 impl<T> Default for ClassA_ClassAInner<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -35,6 +36,7 @@ pub struct ClassC_ClassCInnerB {
     pub cache: *mut ClassC_ClassCInnerA,
 }
 impl Default for ClassC_ClassCInnerB {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -49,6 +51,7 @@ pub struct ClassC_ClassCInnerA {
     pub member: *mut ClassC_ClassCInnerB,
 }
 impl Default for ClassC_ClassCInnerA {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -63,6 +66,7 @@ pub struct ClassC_ClassCInnerCRTP {
     pub _address: u8,
 }
 impl Default for ClassC_ClassCInnerCRTP {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -82,6 +86,7 @@ const _: () = {
     ["Alignment of ClassD"][::std::mem::align_of::<ClassD>() - 1usize];
 };
 impl Default for ClassD {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -110,6 +115,7 @@ const _: () = {
     ["Alignment of ClassCInnerCRTP"][::std::mem::align_of::<ClassCInnerCRTP>() - 1usize];
 };
 impl Default for ClassCInnerCRTP {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -139,6 +145,7 @@ const _: () = {
     ["Offset of field: ClassAInner::x"][::std::mem::offset_of!(ClassAInner, x) - 0usize];
 };
 impl Default for ClassAInner {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -161,6 +168,7 @@ const _: () = {
     ][::std::mem::offset_of!(ClassCInnerA, member) - 0usize];
 };
 impl Default for ClassCInnerA {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -183,6 +191,7 @@ const _: () = {
     ][::std::mem::offset_of!(ClassCInnerB, cache) - 0usize];
 };
 impl Default for ClassCInnerB {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

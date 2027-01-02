@@ -22,6 +22,7 @@ const _: () = {
     ["Offset of field: foo::bar"][::core::mem::offset_of!(foo, bar) - 8usize];
 };
 impl Default for foo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
         unsafe {

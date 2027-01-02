@@ -14,6 +14,7 @@ const _: () = {
     ][::std::mem::offset_of!(nsTArray_base, d) - 0usize];
 };
 impl Default for nsTArray_base {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -28,6 +29,7 @@ pub struct nsTArray {
     pub _base: nsTArray_base,
 }
 impl Default for nsTArray {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -50,6 +52,7 @@ const _: () = {
     ][::std::mem::offset_of!(nsIContent, foo) - 0usize];
 };
 impl Default for nsIContent {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

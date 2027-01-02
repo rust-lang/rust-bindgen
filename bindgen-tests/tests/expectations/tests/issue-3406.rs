@@ -169,6 +169,7 @@ const _: () = {
     ["Offset of field: Outer7::inner"][::std::mem::offset_of!(Outer7, inner) - 16usize];
 };
 impl Default for Outer7 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -12,6 +12,7 @@ pub struct mbedtls_mpi {
     pub p: *mut mbedtls_mpi_uint,
 }
 impl Default for mbedtls_mpi {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

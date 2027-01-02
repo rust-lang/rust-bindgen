@@ -7,6 +7,7 @@ pub struct Foo {
 pub type Foo_FirstAlias<T> = T;
 pub type Foo_SecondAlias = Foo;
 impl Default for Foo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

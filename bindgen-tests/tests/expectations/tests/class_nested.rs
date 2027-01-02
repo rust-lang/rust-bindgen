@@ -22,6 +22,7 @@ pub struct A_D<T> {
     pub foo: T,
 }
 impl<T> Default for A_D<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -86,6 +87,7 @@ pub struct Templated_Templated_inner<T> {
     pub member_ptr: *mut T,
 }
 impl<T> Default for Templated_Templated_inner<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -95,6 +97,7 @@ impl<T> Default for Templated_Templated_inner<T> {
     }
 }
 impl<T> Default for Templated<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

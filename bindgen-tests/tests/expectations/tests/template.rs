@@ -8,6 +8,7 @@ pub struct Foo<T> {
     pub m_member_arr: [T; 1usize],
 }
 impl<T> Default for Foo<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -23,6 +24,7 @@ pub struct B<T> {
     pub m_member: T,
 }
 impl<T> Default for B<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -92,6 +94,7 @@ const _: () = {
     ][::std::mem::offset_of!(C, mBConstArray) - 96usize];
 };
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -114,6 +117,7 @@ pub struct D_U<Z> {
     pub m_baz: Z,
 }
 impl<Z> Default for D_U<Z> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -123,6 +127,7 @@ impl<Z> Default for D_U<Z> {
     }
 }
 impl Default for D {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -140,6 +145,7 @@ pub struct Rooted<T> {
     pub ptr: T,
 }
 impl<T> Default for Rooted<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -162,6 +168,7 @@ const _: () = {
     ][::std::mem::offset_of!(RootedContainer, root) - 0usize];
 };
 impl Default for RootedContainer {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -178,6 +185,7 @@ pub struct WithDtor<T> {
     pub member: T,
 }
 impl<T> Default for WithDtor<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -202,6 +210,7 @@ const _: () = {
     ][::std::mem::offset_of!(PODButContainsDtor, member) - 0usize];
 };
 impl Default for PODButContainsDtor {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -237,6 +246,7 @@ pub struct NestedReplaced<T> {
     pub buff: *mut T,
 }
 impl<T> Default for NestedReplaced<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -252,6 +262,7 @@ pub struct NestedBase<T> {
     pub buff: *mut T,
 }
 impl<T> Default for NestedBase<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -269,6 +280,7 @@ pub struct NestedContainer<T> {
     pub inc: Incomplete<T>,
 }
 impl<T> Default for NestedContainer<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -284,6 +296,7 @@ pub struct Incomplete<T> {
     pub d: T,
 }
 impl<T> Default for Incomplete<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -318,6 +331,7 @@ pub struct ReplacedWithoutDestructor<T> {
     pub buff: *mut T,
 }
 impl<T> Default for ReplacedWithoutDestructor<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -333,6 +347,7 @@ pub struct ShouldNotBeCopiable<T> {
     pub m_member: ReplacedWithoutDestructor<T>,
 }
 impl<T> Default for ShouldNotBeCopiable<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -348,6 +363,7 @@ pub struct ShouldNotBeCopiableAsWell<U> {
     pub m_member: ReplacedWithoutDestructorFwd<U>,
 }
 impl<U> Default for ShouldNotBeCopiableAsWell<U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -367,6 +383,7 @@ pub struct ReplacedWithoutDestructorFwd<T> {
     pub buff: *mut T,
 }
 impl<T> Default for ReplacedWithoutDestructorFwd<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

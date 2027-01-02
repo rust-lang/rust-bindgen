@@ -35,6 +35,7 @@ pub mod root {
             ["Offset of field: Foo::ptr"][::std::mem::offset_of!(Foo, ptr) - 0usize];
         };
         impl Default for Foo {
+            #[inline]
             fn default() -> Self {
                 let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
                 unsafe {

@@ -49,6 +49,7 @@ unsafe extern "C" {
     pub fn CppObj2_CppObj2(this: *mut CppObj2, x: ::std::os::raw::c_int);
 }
 impl Default for CppObj2 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -86,6 +87,7 @@ unsafe extern "C" {
     pub fn CppObj3_CppObj3(this: *mut CppObj3, x: ::std::os::raw::c_int);
 }
 impl Default for CppObj3 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -123,6 +125,7 @@ unsafe extern "C" {
     pub fn CppObj4_CppObj4(this: *mut CppObj4, x: ::std::os::raw::c_int);
 }
 impl Default for CppObj4 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

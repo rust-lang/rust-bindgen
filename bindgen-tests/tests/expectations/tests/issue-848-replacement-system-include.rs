@@ -12,6 +12,7 @@ pub struct nsTArray<T> {
     pub m: *mut T,
 }
 impl<T> Default for nsTArray<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -34,6 +34,7 @@ const _: () = {
     ][::std::mem::offset_of!(Test__Float16Ref, f) - 0usize];
 };
 impl Default for Test__Float16Ref {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

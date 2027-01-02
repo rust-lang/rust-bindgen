@@ -10,6 +10,7 @@ pub struct BaseWithVtable<T> {
     pub t: T,
 }
 impl<T> Default for BaseWithVtable<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -34,6 +35,7 @@ const _: () = {
     ][::std::mem::align_of::<DerivedWithNoVirtualMethods>() - 8usize];
 };
 impl Default for DerivedWithNoVirtualMethods {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -58,6 +60,7 @@ const _: () = {
     ][::std::mem::align_of::<DerivedWithVirtualMethods>() - 8usize];
 };
 impl Default for DerivedWithVirtualMethods {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -74,6 +77,7 @@ pub struct BaseWithoutVtable<U> {
     pub u: U,
 }
 impl<U> Default for BaseWithoutVtable<U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -99,6 +103,7 @@ const _: () = {
     ][::std::mem::align_of::<DerivedWithVtable>() - 8usize];
 };
 impl Default for DerivedWithVtable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -123,6 +128,7 @@ const _: () = {
     ][::std::mem::align_of::<DerivedWithoutVtable>() - 8usize];
 };
 impl Default for DerivedWithoutVtable {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

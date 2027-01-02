@@ -8,6 +8,7 @@ pub struct DoesNotUseU<T, V> {
     pub v: V,
 }
 impl<T, V> Default for DoesNotUseU<T, V> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

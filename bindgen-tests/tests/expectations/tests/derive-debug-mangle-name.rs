@@ -28,6 +28,7 @@ const _: () = {
     ][::std::mem::offset_of!(perf_event_attr__bindgen_ty_1, c) - 0usize];
 };
 impl Default for perf_event_attr__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -53,6 +54,7 @@ const _: () = {
     ][::std::mem::offset_of!(perf_event_attr, a) - 4usize];
 };
 impl Default for perf_event_attr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

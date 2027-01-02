@@ -279,6 +279,7 @@ const _: () = {
     ["Offset of field: C::large_array"][::std::mem::offset_of!(C, large_array) - 4usize];
 };
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

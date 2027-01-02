@@ -11,6 +11,7 @@ const _: () = {
     ["Offset of field: Bar::b"][::std::mem::offset_of!(Bar, b) - 0usize];
 };
 impl Default for Bar {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -35,6 +36,7 @@ const _: () = {
     ["Alignment of c__bindgen_ty_1"][::std::mem::align_of::<c__bindgen_ty_1>() - 1usize];
 };
 impl Default for c__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -49,6 +51,7 @@ const _: () = {
     ["Alignment of c"][::std::mem::align_of::<c>() - 1usize];
 };
 impl Default for c {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -69,6 +72,7 @@ const _: () = {
     ["Offset of field: a::d"][::std::mem::offset_of!(a, d) - 0usize];
 };
 impl Default for a {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

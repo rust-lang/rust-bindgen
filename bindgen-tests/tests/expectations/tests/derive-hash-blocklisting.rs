@@ -20,6 +20,7 @@ const _: () = {
     ][::std::mem::offset_of!(AllowlistedOne, a) - 0usize];
 };
 impl Default for AllowlistedOne {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -42,6 +43,7 @@ const _: () = {
     ][::std::mem::offset_of!(AllowlistedTwo, b) - 0usize];
 };
 impl Default for AllowlistedTwo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

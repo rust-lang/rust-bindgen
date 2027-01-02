@@ -14,6 +14,7 @@ const _: () = {
     ["Alignment of Fish"][::std::mem::align_of::<Fish>() - 8usize];
 };
 impl Default for Fish {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

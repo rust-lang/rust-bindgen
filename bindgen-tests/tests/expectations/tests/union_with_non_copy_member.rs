@@ -77,6 +77,7 @@ const _: () = {
     ][::std::mem::offset_of!(WithBindgenGeneratedWrapper, bar) - 0usize];
 };
 impl Default for WithBindgenGeneratedWrapper {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -104,6 +105,7 @@ const _: () = {
     ][::std::mem::offset_of!(WithManuallyDrop, bar) - 0usize];
 };
 impl Default for WithManuallyDrop {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -132,6 +134,7 @@ const _: () = {
     ][::std::mem::offset_of!(WithDefaultWrapper, bar) - 0usize];
 };
 impl Default for WithDefaultWrapper {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

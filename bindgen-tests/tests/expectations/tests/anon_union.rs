@@ -30,6 +30,7 @@ pub union TErrorResult__bindgen_ty_1 {
     pub mDOMExceptionInfo: *mut TErrorResult_DOMExceptionInfo,
 }
 impl Default for TErrorResult__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -39,6 +40,7 @@ impl Default for TErrorResult__bindgen_ty_1 {
     }
 }
 impl Default for TErrorResult {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -57,6 +59,7 @@ const _: () = {
     ["Alignment of ErrorResult"][::std::mem::align_of::<ErrorResult>() - 8usize];
 };
 impl Default for ErrorResult {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

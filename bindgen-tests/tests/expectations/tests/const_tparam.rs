@@ -7,6 +7,7 @@ pub struct C<T> {
     pub bar: *const T,
 }
 impl<T> Default for C<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

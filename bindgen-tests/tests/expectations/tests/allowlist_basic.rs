@@ -13,6 +13,7 @@ pub struct AllowlistMe_Inner<T> {
     pub bar: T,
 }
 impl<T> Default for AllowlistMe_Inner<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -22,6 +23,7 @@ impl<T> Default for AllowlistMe_Inner<T> {
     }
 }
 impl<T> Default for AllowlistMe<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -279,6 +279,7 @@ const _: () = {
     ["Alignment of Union"][::std::mem::align_of::<Union>() - 1usize];
 };
 impl Default for Union {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -461,6 +462,7 @@ const _: () = {
     ["Alignment of WideFirst"][::std::mem::align_of::<WideFirst>() - 1usize];
 };
 impl Default for WideFirst {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -592,6 +594,7 @@ const _: () = {
     ["Alignment of WideLast"][::std::mem::align_of::<WideLast>() - 1usize];
 };
 impl Default for WideLast {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -723,6 +726,7 @@ const _: () = {
     ["Alignment of Wide64"][::std::mem::align_of::<Wide64>() - 1usize];
 };
 impl Default for Wide64 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -853,6 +857,7 @@ const _: () = {
     ["Alignment of FullWidth"][::std::mem::align_of::<FullWidth>() - 1usize];
 };
 impl Default for FullWidth {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -987,6 +992,7 @@ const _: () = {
     ["Offset of field: Mixed::bytes"][::std::mem::offset_of!(Mixed, bytes) - 0usize];
 };
 impl Default for Mixed {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1128,6 +1134,7 @@ const _: () = {
     ][::std::mem::offset_of!(MixedScalar, scalar) - 0usize];
 };
 impl Default for MixedScalar {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1259,6 +1266,7 @@ const _: () = {
     ["Alignment of ZeroWidth"][::std::mem::align_of::<ZeroWidth>() - 1usize];
 };
 impl Default for ZeroWidth {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1390,6 +1398,7 @@ const _: () = {
     ["Alignment of PackedBits"][::std::mem::align_of::<PackedBits>() - 1usize];
 };
 impl Default for PackedBits {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1531,6 +1540,7 @@ const _: () = {
     ][::std::mem::offset_of!(PackedContainer, suffix) - 5usize];
 };
 impl Default for PackedContainer {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -1565,6 +1575,7 @@ const _: () = {
     ][::std::mem::offset_of!(PackedNaturalContainer, suffix) - 9usize];
 };
 impl Default for PackedNaturalContainer {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

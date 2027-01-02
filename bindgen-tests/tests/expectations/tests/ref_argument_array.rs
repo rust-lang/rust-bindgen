@@ -18,6 +18,7 @@ const _: () = {
     ["Alignment of nsID"][::std::mem::align_of::<nsID>() - 8usize];
 };
 impl Default for nsID {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

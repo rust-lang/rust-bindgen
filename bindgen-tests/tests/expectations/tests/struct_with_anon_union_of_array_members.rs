@@ -124,6 +124,7 @@ const _: () = {
     ][::std::mem::align_of::<bpf_array__bindgen_ty_1>() - 1usize];
 };
 impl Default for bpf_array__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -138,6 +139,7 @@ const _: () = {
     ["Alignment of bpf_array"][::std::mem::align_of::<bpf_array>() - 1usize];
 };
 impl Default for bpf_array {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -49,6 +49,7 @@ pub struct test___union<_Arg0> {
     pub __u: __BindgenUnionField<test___union<_Arg0>>,
 }
 impl<_Arg0> Default for test___union<_Arg0> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -6,6 +6,7 @@ pub struct HandleWithDtor<T> {
     pub ptr: *mut T,
 }
 impl<T> Default for HandleWithDtor<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -29,6 +30,7 @@ const _: () = {
     ][::std::mem::offset_of!(WithoutDtor, shouldBeWithDtor) - 0usize];
 };
 impl Default for WithoutDtor {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

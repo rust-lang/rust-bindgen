@@ -11,6 +11,7 @@ const _: () = {
     ["Offset of field: S::large_array"][::std::mem::offset_of!(S, large_array) - 0usize];
 };
 impl Default for S {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -26,6 +27,7 @@ pub struct ST<T> {
     pub large_array: [T; 33usize],
 }
 impl<T> Default for ST<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

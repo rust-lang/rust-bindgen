@@ -22,6 +22,7 @@ unsafe extern "C" {
     pub fn Test_c(this: *mut Test);
 }
 impl Default for Test {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

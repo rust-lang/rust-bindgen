@@ -282,6 +282,7 @@ const _: () = {
     ][::core::mem::offset_of!(C, large_array) - 4usize];
 };
 impl Default for C {
+    #[inline]
     fn default() -> Self {
         let mut s = ::core::mem::MaybeUninit::<Self>::uninit();
         unsafe {

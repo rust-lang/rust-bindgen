@@ -23,6 +23,7 @@ const _: () = {
     ][::std::mem::offset_of!(bar, this_should_work) - 0usize];
 };
 impl Default for bar {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

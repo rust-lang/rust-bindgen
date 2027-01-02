@@ -6,6 +6,7 @@ pub struct RefPtr<T> {
     pub use_of_t: T,
 }
 impl<T> Default for RefPtr<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -22,6 +23,7 @@ pub struct UsesRefPtrWithAliasedTypeParam<U> {
 }
 pub type UsesRefPtrWithAliasedTypeParam_V<U> = U;
 impl<U> Default for UsesRefPtrWithAliasedTypeParam<U> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

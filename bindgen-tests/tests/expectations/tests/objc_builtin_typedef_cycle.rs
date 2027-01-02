@@ -21,6 +21,7 @@ const _: () = {
     ][::std::mem::offset_of!(objc_object, isa) - 0usize];
 };
 impl Default for objc_object {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -6,6 +6,7 @@ pub struct RefPtr<T> {
     pub a: T,
 }
 impl<T> Default for RefPtr<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -21,6 +22,7 @@ pub struct nsMainThreadPtrHolder<T> {
     pub a: T,
 }
 impl<T> Default for nsMainThreadPtrHolder<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -36,6 +38,7 @@ pub struct nsMainThreadPtrHandle<T> {
     pub mPtr: RefPtr<nsMainThreadPtrHolder<T>>,
 }
 impl<T> Default for nsMainThreadPtrHandle<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

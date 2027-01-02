@@ -50,6 +50,7 @@ pub struct StylePoint<T> {
     pub y: T,
 }
 impl<T> Default for StylePoint<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -81,6 +82,7 @@ pub struct StyleFoo_Foo_Body<T> {
     pub z: StylePoint<f32>,
 }
 impl<T> Default for StyleFoo_Foo_Body<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -97,6 +99,7 @@ pub struct StyleFoo_Bar_Body<T> {
     pub _0: T,
 }
 impl<T> Default for StyleFoo_Bar_Body<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -113,6 +116,7 @@ pub struct StyleFoo_Baz_Body<T> {
     pub _0: StylePoint<T>,
 }
 impl<T> Default for StyleFoo_Baz_Body<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -127,6 +131,7 @@ pub struct StyleFoo__bindgen_ty_1 {
     pub tag: StyleFoo_Tag,
 }
 impl Default for StyleFoo__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -136,6 +141,7 @@ impl Default for StyleFoo__bindgen_ty_1 {
     }
 }
 impl<T> Default for StyleFoo<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -164,6 +170,7 @@ pub struct StyleBar_StyleBar1_Body<T> {
     pub z: StylePoint<f32>,
 }
 impl<T> Default for StyleBar_StyleBar1_Body<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -179,6 +186,7 @@ pub struct StyleBar_StyleBar2_Body<T> {
     pub _0: T,
 }
 impl<T> Default for StyleBar_StyleBar2_Body<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -194,6 +202,7 @@ pub struct StyleBar_StyleBar3_Body<T> {
     pub _0: StylePoint<T>,
 }
 impl<T> Default for StyleBar_StyleBar3_Body<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -212,6 +221,7 @@ pub struct StyleBar__bindgen_ty_1<T> {
     pub bindgen_union_field: [u8; 0usize],
 }
 impl<T> Default for StyleBar__bindgen_ty_1<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -221,6 +231,7 @@ impl<T> Default for StyleBar__bindgen_ty_1<T> {
     }
 }
 impl<T> Default for StyleBar<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

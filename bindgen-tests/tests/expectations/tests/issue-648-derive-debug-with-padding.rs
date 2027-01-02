@@ -14,6 +14,7 @@ const _: () = {
     ["Offset of field: NoDebug::c"][::std::mem::offset_of!(NoDebug, c) - 0usize];
 };
 impl Default for NoDebug {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -49,6 +50,7 @@ const _: () = {
     ][::std::mem::offset_of!(ShouldDeriveDebugButDoesNot, d) - 32usize];
 };
 impl Default for ShouldDeriveDebugButDoesNot {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -21,6 +21,7 @@ const _: () = {
     ][::std::mem::align_of::<rte_mbuf__bindgen_ty_1>() - 1usize];
 };
 impl Default for rte_mbuf__bindgen_ty_1 {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -35,6 +36,7 @@ const _: () = {
     ["Alignment of rte_mbuf"][::std::mem::align_of::<rte_mbuf>() - 64usize];
 };
 impl Default for rte_mbuf {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

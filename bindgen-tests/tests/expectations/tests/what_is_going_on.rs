@@ -18,6 +18,7 @@ pub struct PointTyped<F> {
     pub y: F,
 }
 impl<F> Default for PointTyped<F> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -340,6 +340,7 @@ const _: () = {
     ][::std::mem::offset_of!(WithBindgenWrapper, non_copy) - 0usize];
 };
 impl Default for WithBindgenWrapper {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

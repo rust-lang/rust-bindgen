@@ -22,6 +22,7 @@ const _: () = {
     ["Offset of field: BigArray::a"][::std::mem::offset_of!(BigArray, a) - 0usize];
 };
 impl Default for BigArray {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -57,6 +58,7 @@ const _: () = {
     ][::std::mem::offset_of!(WithBigArray, a) - 0usize];
 };
 impl Default for WithBigArray {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

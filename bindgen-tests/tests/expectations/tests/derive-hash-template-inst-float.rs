@@ -7,6 +7,7 @@ pub struct foo<T> {
     pub data: T,
 }
 impl<T> Default for foo<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -28,6 +29,7 @@ const _: () = {
     ["Offset of field: IntStr::a"][::std::mem::offset_of!(IntStr, a) - 0usize];
 };
 impl Default for IntStr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -49,6 +51,7 @@ const _: () = {
     ["Offset of field: FloatStr::a"][::std::mem::offset_of!(FloatStr, a) - 0usize];
 };
 impl Default for FloatStr {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

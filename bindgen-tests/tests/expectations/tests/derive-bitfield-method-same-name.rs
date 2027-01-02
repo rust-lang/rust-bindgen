@@ -295,6 +295,7 @@ unsafe extern "C" {
     pub fn Foo_set_type(this: *mut Foo, c: ::std::os::raw::c_char);
 }
 impl Default for Foo {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

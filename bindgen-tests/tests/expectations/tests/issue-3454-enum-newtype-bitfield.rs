@@ -289,6 +289,7 @@ const _: () = {
     ["Alignment of pipe_resource"][::std::mem::align_of::<pipe_resource>() - 4usize];
 };
 impl Default for pipe_resource {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

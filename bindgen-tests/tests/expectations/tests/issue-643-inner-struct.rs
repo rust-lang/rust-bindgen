@@ -79,6 +79,7 @@ const _: () = {
     ][::std::mem::offset_of!(rte_ring, ring) - 16usize];
 };
 impl Default for rte_ring {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

@@ -38,6 +38,7 @@ const _: () = {
     ][::std::mem::offset_of!(dont_pad_me, third) - 0usize];
 };
 impl Default for dont_pad_me {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

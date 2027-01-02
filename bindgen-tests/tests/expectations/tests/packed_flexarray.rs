@@ -93,6 +93,7 @@ impl PackedTest<[::std::os::raw::c_long; 0]> {
     }
 }
 impl Default for PackedTest<[::std::os::raw::c_long; 0]> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

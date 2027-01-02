@@ -5,6 +5,7 @@ pub struct std_char_traits {
     pub _address: u8,
 }
 impl Default for std_char_traits {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

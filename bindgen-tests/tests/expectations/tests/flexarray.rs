@@ -299,6 +299,7 @@ impl<T> flexarray_template<T, [T; 0]> {
     }
 }
 impl<T> Default for flexarray_template<T, [T; 0]> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -321,6 +322,7 @@ const _: () = {
     ][::std::mem::offset_of!(flexarray_ref, things) - 0usize];
 };
 impl Default for flexarray_ref {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -545,6 +547,7 @@ impl flexarray_align<[::std::os::raw::c_int; 0]> {
     }
 }
 impl Default for flexarray_align<[::std::os::raw::c_int; 0]> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

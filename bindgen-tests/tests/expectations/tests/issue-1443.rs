@@ -18,6 +18,7 @@ const _: () = {
     ["Offset of field: Bar::m"][::std::mem::offset_of!(Bar, m) - 8usize];
 };
 impl Default for Bar {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -40,6 +41,7 @@ const _: () = {
     ["Offset of field: Baz::m"][::std::mem::offset_of!(Baz, m) - 8usize];
 };
 impl Default for Baz {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -62,6 +64,7 @@ const _: () = {
     ["Offset of field: Tar::m"][::std::mem::offset_of!(Tar, m) - 8usize];
 };
 impl Default for Tar {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -84,6 +87,7 @@ const _: () = {
     ["Offset of field: Taz::m"][::std::mem::offset_of!(Taz, m) - 8usize];
 };
 impl Default for Taz {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

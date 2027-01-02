@@ -7,6 +7,7 @@ pub struct js_RootedBase<T> {
     pub next: *mut Rooted<T>,
 }
 impl<T> Default for js_RootedBase<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
@@ -22,6 +23,7 @@ pub struct Rooted<T> {
     pub _base: js_RootedBase<T>,
 }
 impl<T> Default for Rooted<T> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {

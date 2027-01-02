@@ -261,6 +261,7 @@ impl NamePacked<[::std::os::raw::c_int; 0]> {
     }
 }
 impl Default for NamePacked<[::std::os::raw::c_int; 0]> {
+    #[inline]
     fn default() -> Self {
         let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
         unsafe {
